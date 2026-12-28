@@ -1,0 +1,225 @@
+/* Banessa Millet — site system
+   Type: Inter Tight (display + text) · Geist Mono (labels)
+   Rule: the site is black and white. Colour only ever comes from the work. */
+
+:root{
+  --paper:#fafaf8;
+  --ink:#080808;
+  --mute:rgba(8,8,8,.52);
+  --line:rgba(8,8,8,.14);
+  --m:clamp(16px,2.6vw,40px);          /* page margin */
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono","Spline Sans Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0}
+html{background:var(--paper)}
+body{
+  color:var(--ink);
+  font-family:var(--display);font-size:17px;line-height:1.35;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--paper)}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+
+.mono{font-family:var(--mono);font-size:11px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+.display{font-family:var(--display);font-weight:800;letter-spacing:-.052em;line-height:.86;text-transform:uppercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── nav ───────── */
+.nav{
+  position:fixed;z-index:10;top:0;left:0;right:0;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:start;
+  padding:calc(var(--m)*.72) var(--m);
+  color:#fff;mix-blend-mode:difference;pointer-events:none;
+}
+.nav a,.nav button{pointer-events:auto}
+.nav-brand{display:flex;flex-direction:column;gap:2px;justify-self:start}
+.nav-brand b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;text-transform:uppercase}
+.nav-links{display:flex;gap:clamp(14px,2vw,30px)}
+.nav-links a{position:relative;padding:2px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav-links a:hover::after,.nav-links a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.nav-right{justify-self:end;text-align:right}
+
+/* ───────── cursor ───────── */
+.cursor{position:fixed;z-index:40;left:0;top:0;pointer-events:none;mix-blend-mode:difference;color:#000}
+.cursor i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease)}
+.cursor span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap;transition:opacity .2s}
+.cursor.is-label i{width:92px;height:92px;margin:-46px 0 0 -46px}
+.cursor.is-label span{opacity:1}
+.cursor{display:none}   /* the native pointer is enough */
+
+/* ───────── curtain (page transition) ───────── */
+.curtain{position:fixed;z-index:60;inset:0;background:var(--ink);transform-origin:bottom;transform:scaleY(0);pointer-events:none}
+.js .curtain{transform:scaleY(1)}   /* only covers the page when the script that lifts it can run */
+
+/* ───────── reveal primitives ───────── */
+.line{display:block;overflow:hidden;padding:.2em 0 .08em;margin:-.2em 0 -.08em}
+.line>span{display:block;will-change:transform}
+[data-clip]{overflow:hidden}
+[data-clip]>img,[data-clip]>video{width:100%;height:100%;object-fit:cover;will-change:transform}
+
+/* ───────── section furniture ───────── */
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:baseline}
+.sec-head .mono:first-child{grid-column:1/4}
+.sec-head .mono:nth-child(2){grid-column:4/10}
+.sec-head .mono:last-child{grid-column:10/13;text-align:right}
+.rule{height:1px;background:var(--line);margin:0 var(--m)}
+
+/* ───────── footer (shared, case pages) ───────── */
+.foot{background:var(--ink);color:var(--paper);padding:calc(var(--m)*2) var(--m) var(--m)}
+.foot .mail{display:block;font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(28px,6.6vw,120px);margin:.25em 0 .5em;text-align:left}
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);align-items:end;border-top:1px solid rgba(255,255,255,.18);padding-top:var(--m)}
+.foot-grid>*:nth-child(1){grid-column:1/6}
+.foot-grid>*:nth-child(2){grid-column:7/10}
+.foot-grid>*:nth-child(3){grid-column:10/13;text-align:right}
+.foot-grid li{margin:.35em 0}
+.foot a:hover{opacity:.6}
+@media (max-width:760px){
+  .foot-grid{display:block}.foot-grid>*{margin-bottom:1.4em;text-align:left!important}
+  .nav{grid-template-columns:1fr auto}.nav-right{display:none}
+}
+
+/* ───────── orientation ───────── */
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nav{transition:transform .55s var(--ease)}
+.nav.is-hidden{transform:translateY(-105%)}
+.nav.is-solid{mix-blend-mode:normal!important;color:#fff!important;background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:13px;padding-bottom:13px;align-items:center}
+.nav.is-solid .nav-brand span,.nav.is-solid .nav-right{display:none}
+.nav-menu{display:none;pointer-events:auto;justify-self:end;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:6px 0}
+
+.menu{position:fixed;inset:0;z-index:50;background:#080808;color:#fafaf8;display:flex;flex-direction:column;padding:calc(var(--m)*.72) var(--m) calc(var(--m)*1.4);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.menu.on{opacity:1;visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center}
+.menu-top b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.menu-close{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:6px 0}
+.menu-body{margin:auto 0;padding:6vh 0}
+.menu-body p{opacity:.5;margin-bottom:14px}
+.menu-body li a{display:flex;align-items:baseline;gap:14px;padding:.14em 0;border-top:1px solid rgba(255,255,255,.14)}
+.menu-body li:last-child a{border-bottom:1px solid rgba(255,255,255,.14)}
+.menu-body li .mono{opacity:.5}
+.menu-body b{font-weight:800;font-size:clamp(32px,10.5vw,64px);letter-spacing:-.05em;line-height:1.08;text-transform:uppercase}
+.menu-body a[aria-current] b{opacity:.38}
+.menu-foot{display:flex;gap:24px;flex-wrap:wrap}
+
+/* works index (home) */
+.widx{padding:calc(var(--m)*1.4) var(--m) calc(var(--m)*2.4)}
+.widx a{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);align-items:baseline;padding:.2em 0;border-top:1px solid rgba(255,255,255,.16);transition:padding .5s var(--ease),opacity .3s}
+.widx li:last-child a{border-bottom:1px solid rgba(255,255,255,.16)}
+.widx a>.mono:first-child{grid-column:1/2;opacity:.5}
+.widx b{grid-column:2/9;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:1.02;font-size:clamp(30px,5.2vw,92px)}
+.widx a>.mono:nth-child(3){grid-column:9/12;opacity:.6}
+.widx i{grid-column:12/13;text-align:right;font-style:normal}
+@media (hover:hover){.widx:hover a{opacity:.34}.widx a:hover{opacity:1;padding-left:.5em}}
+
+/* case dock */
+.dock{position:fixed;z-index:35;left:50%;bottom:calc(var(--m)*.55);transform:translate(-50%,150%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:24px;
+  background:rgba(10,10,10,.86);color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 0 0 1px rgba(255,255,255,.13),0 18px 50px rgba(0,0,0,.35);transition:transform .6s var(--ease);max-width:calc(100vw - var(--m)*2);white-space:nowrap;overflow:hidden}
+.dock.on{transform:translate(-50%,0)}
+.dock a,.dock button{display:inline-flex;align-items:center;gap:.55em;height:34px;padding:0 13px;border-radius:999px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;opacity:.6;transition:opacity .25s,background .25s}
+.dock a:hover,.dock button:hover{opacity:1}
+.dock-list{display:flex}
+.dock-list button span{opacity:.5}
+.dock-list button.on{opacity:1;background:rgba(255,255,255,.15)}
+.dock .dock-back{opacity:.9}
+.dock .dock-next{opacity:1;background:#fff;color:#000}
+.dock .dock-next span{opacity:.5}
+.dock-now{display:none!important}
+.dock-now i{font-style:normal;opacity:.6}
+.dock-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform-origin:left;transform:scaleX(0);pointer-events:none}
+
+/* wide screens where the chapter names do not fit (set by site.js): current chapter only, list on demand */
+.dock.is-tight{flex-wrap:wrap;justify-content:space-between}
+.dock.is-tight .dock-list{display:none;order:-1;flex:0 0 100%;flex-direction:column;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:5px;max-height:56vh;overflow-y:auto}
+.dock.is-tight.open .dock-list{display:flex}
+.dock.is-tight .dock-list button{justify-content:flex-start;height:40px;width:100%}
+.dock.is-tight .dock-now{display:inline-flex!important;flex:1;justify-content:center;opacity:1!important;min-width:0}
+.dock.is-tight .dock-now .dock-n{opacity:.5}
+
+@media (max-width:1180px){
+  .dock{left:var(--m);right:var(--m);transform:translateY(160%);max-width:none;flex-wrap:wrap;justify-content:space-between}
+  .dock.on{transform:none}
+  .dock-list{display:none;order:-1;flex:0 0 100%;flex-direction:column;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:5px;max-height:56vh;overflow-y:auto}
+  .dock.open .dock-list{display:flex}
+  .dock-list button{justify-content:flex-start;height:40px;width:100%}
+  .dock-now{display:inline-flex!important;flex:1;justify-content:center;opacity:1!important;min-width:0}
+  .dock-now .dock-n{opacity:.5}
+  .dock-now .dock-t{overflow:hidden;text-overflow:ellipsis}
+  .dock-back span,.dock-next span{display:none}
+}
+@media (max-width:760px){
+  .nav-links{display:none}.nav-menu{display:block}
+  .nav-brand span{display:none}.nav-brand b{white-space:nowrap}
+  .widx b{grid-column:2/12}.widx a>.mono:nth-child(3){display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ───────── accessibility and no-motion layer ───────── */
+.sec-head h2{margin:0;font-weight:400}
+/* Native orientation and interaction affordances. */
+.skip-link{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;position:fixed;z-index:100;left:var(--m);top:12px;padding:12px 18px;background:var(--paper);color:var(--ink);border:1px solid currentColor;transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+.nav:focus-within{transform:none}
+.nav-links a{min-height:32px;display:inline-flex;align-items:center}
+.nav-menu,.menu-close,.menu-foot a{min-height:44px;min-width:44px;align-items:center;justify-content:center}
+.nav-menu{margin:-12px 0}
+.menu-close,.menu-foot a{display:inline-flex}
+.menu{overscroll-behavior:contain}
+.menu-body li a{min-height:52px}
+.dock a,.dock button{min-height:40px}
+@media (pointer:coarse){.dock a,.dock button{min-height:44px}.pill{min-height:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{display:none}}
+/* Static reading mode if the animation engine cannot load. */
+:is(.no-motion-engine,.reduced-motion) .curtain,:is(.no-motion-engine,.reduced-motion) .cursor,:is(.no-motion-engine,.reduced-motion) .h-dark,:is(.no-motion-engine,.reduced-motion) .h-ring,:is(.no-motion-engine,.reduced-motion) .mt-visor{display:none!important}
+:is(.no-motion-engine,.reduced-motion) .h-pin .c-title,:is(.no-motion-engine,.reduced-motion) .h-pin .c-sub,:is(.no-motion-engine,.reduced-motion) .h-pin .c-scroll,:is(.no-motion-engine,.reduced-motion) .h-pin .c-hero-top{opacity:1!important;transform:none!important}
+:is(.no-motion-engine,.reduced-motion) .x-media{clip-path:none!important}
+:is(.no-motion-engine,.reduced-motion) .x-label{opacity:1!important;transform:none!important}
+:is(.no-motion-engine,.reduced-motion) .hy-anat-frame .l-kid,:is(.no-motion-engine,.reduced-motion) .hy-anat-frame .l-date{opacity:1!important}
+:is(.no-motion-engine,.reduced-motion) .c-gal{height:auto!important}
+:is(.no-motion-engine,.reduced-motion) .c-gal-pin{height:auto!important;min-height:0!important;padding-block:40px}
+:is(.no-motion-engine,.reduced-motion) .c-gal-track{overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}
+:is(.no-motion-engine,.reduced-motion) .c-gal-track figure{scroll-snap-align:start}
+
+:is(.no-motion-engine,.reduced-motion) .h-hero,
+:is(.no-motion-engine,.reduced-motion) .mt-hero,
+:is(.no-motion-engine,.reduced-motion) .x-sec{height:100vh;height:100svh}
+:is(.no-motion-engine,.reduced-motion) .h-pin,
+:is(.no-motion-engine,.reduced-motion) .mt-pin,
+:is(.no-motion-engine,.reduced-motion) .x-pin{position:relative}
+:is(.no-motion-engine,.reduced-motion) .mt-pin .c-title,
+:is(.no-motion-engine,.reduced-motion) .mt-pin .c-sub,
+:is(.no-motion-engine,.reduced-motion) .mt-pin .c-hero-top,
+:is(.no-motion-engine,.reduced-motion) .x-pin .c-title,
+:is(.no-motion-engine,.reduced-motion) .x-pin .c-sub,
+:is(.no-motion-engine,.reduced-motion) .x-pin .c-hero-top{opacity:1!important;transform:none!important}
+:is(.no-motion-engine,.reduced-motion) .c-scroll{display:none}
+:is(.no-motion-engine,.reduced-motion) .hy-anat{height:auto}
+:is(.no-motion-engine,.reduced-motion) .hy-anat-pin{position:relative;height:auto;min-height:80vh;padding-block:40px}
+:is(.no-motion-engine,.reduced-motion) .c-gal-track{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:12px}
+:is(.no-motion-engine,.reduced-motion) .c-quote .w{opacity:1!important}
+
+/* Visibility snaps open before focus moves into the menu. */
+.menu.on{transition:opacity .35s;visibility:visible}
+
+/* language switcher */
+.nav-lang{display:inline-flex;gap:9px;padding-left:clamp(6px,1vw,16px)}
+.nav-links .nav-lang a::after{display:none}
+.nav-lang a,.menu-lang a{opacity:.45;transition:opacity .3s}
+.nav-lang a:hover,.nav-lang a[aria-current],.menu-lang a:hover,.menu-lang a[aria-current]{opacity:1}
+.menu-lang{display:inline-flex;gap:18px;margin-left:auto}
+.menu-lang a{min-width:0}

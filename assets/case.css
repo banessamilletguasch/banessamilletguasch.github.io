@@ -1,0 +1,141 @@
+/* Case pages. Each case owns the page colour: --bg / --fg come from the work itself. */
+.case-page{background:var(--paper)}
+
+/* hero: the home panel, opened */
+.c-hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg);color:var(--fg)}
+.c-hero-media{position:absolute;inset:0}
+.c-hero-media img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.c-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.34),rgba(0,0,0,0) 46%),linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,0) 22%)}
+.c-hero-top{position:absolute;z-index:2;left:var(--m);right:var(--m);top:calc(var(--m)*.72 + 52px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m)}
+.c-hero-top span{grid-column:1/9}
+.c-hero-top a{grid-column:10/13;text-align:right}
+.c-title{position:absolute;z-index:2;left:var(--m);bottom:calc(var(--m) + 30px);font-size:var(--ts,clamp(54px,15.5vw,300px));margin-left:-.05em}
+.c-sub{position:absolute;z-index:2;left:var(--m);bottom:calc(var(--m)*.8)}
+.c-scroll{position:absolute;z-index:2;right:var(--m);bottom:calc(var(--m)*.8)}
+
+/* thesis: the one sentence that explains the project */
+.c-thesis{background:var(--bg);color:var(--fg);padding:11vh var(--m) 9vh;display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m)}
+.c-facts{grid-column:1/4;display:grid;gap:22px;align-content:start}
+.c-facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.6;margin-bottom:5px}
+.c-facts dd{margin:0;font-weight:500;font-size:15px;line-height:1.25;max-width:22em}
+.c-quote{grid-column:4/13;font-weight:600;font-size:clamp(30px,5.3vw,100px);line-height:.98;letter-spacing:-.047em;text-wrap:balance;margin-left:-.03em}
+
+/* chapters */
+.c-body{background:var(--paper);color:var(--ink);padding:10vh 0 4vh}
+.c-ch{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin-bottom:8vh}
+.c-ch>.mono{grid-column:1/4;color:var(--mute);padding-top:.5em;position:sticky;top:calc(var(--m)*.72 + 60px);align-self:start}
+.c-ch>div{grid-column:4/11;display:grid;gap:1.05em}
+.c-ch p{font-size:clamp(18px,1.62vw,28px);line-height:1.22;letter-spacing:-.022em;font-weight:500}
+.c-ch p strong{font-weight:800}
+.c-ch p em{font-style:normal}
+.c-ch.is-lead p{font-size:clamp(22px,2.5vw,44px);line-height:1.06;letter-spacing:-.036em;font-weight:600}
+.c-ch.is-result>div{grid-column:4/13}
+.c-ch.is-result p{font-size:clamp(26px,3.9vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.c-ch.is-result p strong{font-weight:600}
+
+/* media */
+.c-full{margin:0 0 11vh;height:min(92vh,62vw);overflow:hidden;background:var(--bg)}
+.c-full img,.c-full video{width:100%;height:100%;object-fit:cover}
+.c-duo{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin-bottom:11vh;align-items:start}
+.c-duo figure{overflow:hidden;background:var(--bg)}
+.c-duo figure:nth-child(1){grid-column:1/6;aspect-ratio:var(--ar,3/4)}
+.c-duo figure:nth-child(2){grid-column:7/13;aspect-ratio:var(--ar2,4/3);margin-top:9vh}
+.c-duo img,.c-duo video{width:100%;height:100%;object-fit:cover}
+.c-cap{display:flex;justify-content:space-between;padding:10px var(--m) 0;color:var(--mute)}
+.c-split{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin-bottom:11vh;align-items:start}
+.c-split .c-split-m{grid-column:1/6;overflow:hidden;background:var(--bg);aspect-ratio:808/1140;position:sticky;top:calc(var(--m)*.72 + 60px)}
+.c-split .c-split-m video{width:100%;height:100%;object-fit:cover}
+.c-split .c-split-t{grid-column:7/13;display:grid;gap:9vh;padding-top:6vh}
+.c-split .c-split-t .mono{color:var(--mute);margin-bottom:14px;display:block}
+.c-split .c-split-t p{font-size:clamp(18px,1.62vw,28px);line-height:1.22;letter-spacing:-.022em;font-weight:500}
+.c-split .c-split-t p strong{font-weight:800}
+
+/* horizontal gallery (pinned) */
+.c-gal{background:var(--ink);color:var(--paper);margin-bottom:13vh}
+.c-gal-pin{height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.2vh}
+.c-gal-head{display:flex;justify-content:space-between;padding:0 var(--m);opacity:.7}
+.c-gal-track{display:flex;gap:1.4vw;padding:0 var(--m);height:74vh;will-change:transform}
+.c-gal-track figure{height:100%;flex:none;aspect-ratio:var(--ar,1440/2016);overflow:hidden;background:#151515;position:relative}
+.c-gal-track img,.c-gal-track video{width:100%;height:100%;object-fit:cover}
+.c-gal-track figcaption{position:absolute;left:10px;top:10px;color:#fff;mix-blend-mode:difference}
+
+/* next case */
+.c-next{position:relative;display:block;height:64vh;overflow:hidden;background:var(--nbg);color:var(--nfg)}
+.c-next .c-hero-media img{transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.c-next:hover .c-hero-media img{transform:scale(1)}
+.c-next-k{position:absolute;z-index:2;left:var(--m);right:var(--m);top:calc(var(--m)*.72 + 52px);display:flex;justify-content:space-between}
+
+@media (max-width:760px){
+  .c-title{font-size:min(19vw,var(--tsm,19vw))}
+  .c-hero-top,.c-next-k{top:calc(var(--m)*.72 + 46px)}
+  .c-hero-top span{display:none}
+  .c-hero-top a{grid-column:8/13}
+  .c-thesis{display:block;padding:9vh var(--m)}
+  .c-facts{grid-template-columns:1fr 1fr;margin-bottom:8vh}
+  .c-quote{font-size:9.2vw}
+  .c-ch{display:block;margin-bottom:8vh}
+  .c-ch>.mono{position:static;display:block;margin-bottom:14px}
+  .c-ch.is-result p{font-size:8vw}
+  .c-full{height:62vw;margin-bottom:8vh}
+  .c-duo{display:block}.c-duo figure:nth-child(2){margin-top:var(--m)}
+  .c-split{display:block}.c-split .c-split-m{position:static}.c-split .c-split-t{gap:6vh}
+  .c-gal-track{height:62vh}
+}
+
+/* ───────── shared: phones (stories), dark skin helpers ───────── */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--m)*1.6);padding:0 var(--m);max-width:1240px;margin:4vh auto 13vh;align-items:start}
+.phones .ph:nth-child(2){margin-top:9vh}
+.ph-s{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:7px solid #14181b;box-shadow:0 0 0 1.5px #343a40,0 50px 90px rgba(0,0,0,.5)}
+.ph-s img,.ph-s video{width:100%;height:100%;object-fit:cover}
+.ph figcaption{opacity:.55;padding-top:14px}
+.is-dark .c-body{background:var(--bg);color:var(--fg)}
+.is-dark .c-ch>.mono,.is-dark .c-cap,.is-dark .c-split .c-split-t .mono{color:rgba(255,255,255,.52)}
+.is-dark .c-full,.is-dark .c-duo figure,.is-dark .c-split .c-split-m{background:#000}
+.is-dark .c-gal{background:#000}
+.c-facts.is-long{grid-template-columns:1fr}
+.c-src{margin-top:3.2em;opacity:.55;font-size:11px!important;line-height:1.6!important;letter-spacing:.04em!important;font-weight:400!important;max-width:60em}
+.c-src a{border-bottom:1px solid currentColor}
+.c-split .c-split-m img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--m);padding:0 var(--m) 10px;-webkit-overflow-scrolling:touch}
+  .phones .ph{flex:0 0 62vw;scroll-snap-align:center}.phones .ph:nth-child(2){margin-top:0}
+}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .c-thesis{padding:4.5vh var(--m)}
+  .c-body{padding:5vh 0 4vh}
+  .c-ch{margin-bottom:4vh}
+  .c-full{margin:0 0 5.5vh}
+  .c-duo{margin-bottom:5.5vh}
+  .c-split{margin-bottom:5.5vh}
+  .c-split .c-split-t{gap:3vh}
+  .c-split .c-split-t{padding-top:3vh}
+  .c-gal{margin-bottom:6.5vh}
+  .c-facts{margin-bottom:4vh}
+  .c-full{margin-bottom:4vh}
+  .phones{margin:4vh auto 6.5vh}
+}
+
+/* ───────── the project in short ─────────
+   What was asked, the idea, my part and what came out, in four columns right under the thesis and in its colours.
+   A recruiter reads this block and knows what the case is before the first image. */
+.c-brief{background:var(--bg);color:var(--fg);padding:0 var(--m) 11vh;display:grid;grid-template-columns:repeat(4,1fr);gap:0 var(--m)}
+.c-brief>div{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 32%,transparent);padding-top:14px;display:grid;gap:16px;align-content:start}
+.c-brief h2{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.c-brief p{font-size:clamp(15px,1.22vw,20px);line-height:1.3;font-weight:500;letter-spacing:-.014em;max-width:32ch}
+.c-brief p em,.c-brief p strong{font-style:normal;font-weight:700}
+/* a claim kept in Spanish gets its English underneath; the Spanish and Catalan pages do not need it */
+.c-gloss{grid-column:4/13;margin-top:1.6em;font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;opacity:.6;max-width:60em}
+html[lang="es"] .c-gloss,html[lang="ca"] .c-gloss{display:none}
+/* last line of a case: where to see it */
+.c-ch.is-end{position:relative;margin-top:2vh;padding-top:16px}
+.c-ch.is-end::before{content:"";position:absolute;left:var(--m);right:var(--m);top:0;height:1px;background:currentColor;opacity:.16}
+.c-ch.is-end .c-src{margin-top:0;opacity:.72}
+@media (max-width:980px){
+  .c-brief{grid-template-columns:1fr 1fr;gap:5vh var(--m);padding-bottom:9vh}
+  .c-brief p{max-width:none}
+}
+@media (max-width:600px){
+  .c-brief{grid-template-columns:1fr;gap:4vh 0;padding-bottom:7vh}
+}

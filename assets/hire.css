@@ -1,0 +1,145 @@
+/* Banessa Millet — the hiring layer.
+   Who she is, what she does, the proof, and when she is at her desk.
+   Shared by the home and the profile page. No effects here: this part is for reading. */
+
+/* ───────── at a glance ───────── */
+.glance{display:grid;grid-template-columns:repeat(5,1fr);gap:0 var(--m);margin:14vh var(--m) 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
+.glance div{display:grid;gap:10px;align-content:start}
+.glance dt{opacity:.5}
+.glance dd{margin:0;font-weight:500;font-size:clamp(15px,1.25vw,20px);line-height:1.2;letter-spacing:-.015em;max-width:21ch}
+.glance.is-paper{border-color:var(--ink);margin-top:0}
+
+/* ───────── what I do, with the case that proves it ───────── */
+.offer{background:var(--paper);padding:calc(var(--m)*1.2) 0 13vh}
+.offer .sec-head{color:var(--mute);margin-bottom:9vh}
+.of{margin:0 var(--m);border-top:1px solid var(--ink)}
+.of li{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);align-items:baseline;padding:1.5vw 0 1.7vw;border-bottom:1px solid var(--ink)}
+.of li>.mono:first-child{grid-column:1/2;color:var(--mute)}
+.of h3{grid-column:2/7;margin:0;font-size:clamp(26px,3.5vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.of p{grid-column:7/10;font-size:clamp(15px,1.2vw,19px);line-height:1.3;font-weight:500;letter-spacing:-.01em;max-width:30ch}
+.of-proof{grid-column:10/13;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:.5em;height:30px;padding:0 12px;border:1px solid currentColor;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+button.pill{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;cursor:pointer}
+a.pill:hover,button.pill:hover,.pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ───────── awards ───────── */
+.awards{background:var(--paper);padding:calc(var(--m)*1.2) 0 12vh}
+.awards .sec-head{color:var(--mute);margin-bottom:9vh}
+.aw{margin:0 var(--m);border-top:1px solid var(--ink)}
+.aw li{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);align-items:baseline;padding:1.5vw 0 1.3vw;border-bottom:1px solid var(--ink)}
+.aw li>:nth-child(1){grid-column:1/2}
+.aw li>:nth-child(2){grid-column:2/7;font-size:clamp(34px,6.2vw,118px)}
+.aw li>:nth-child(3){grid-column:7/12;font-size:clamp(15px,1.5vw,24px);font-weight:500;letter-spacing:-.02em}
+.aw li>:nth-child(4){grid-column:12/13;text-align:right}
+
+/* ───────── brands ───────── */
+.clients{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin-top:12vh}
+.clients .mono{grid-column:1/4;color:var(--mute);padding-top:.9em;max-width:24ch}
+.clients p{grid-column:4/13;font-weight:600;font-size:clamp(24px,3.6vw,68px);line-height:1.04;letter-spacing:-.045em}
+.clients p i{font-style:normal;opacity:.28}
+
+/* ───────── about (home) ───────── */
+.about{background:var(--paper);padding:calc(var(--m)*1.2) 0 12vh}
+.about .sec-head{color:var(--mute);margin-bottom:7vh}
+.about .hrs{margin-top:0;border-top:0;padding-top:0}
+.about .hrs-head{display:none}
+.about .hrs-say{margin-top:0}
+.about-lead{padding:0 var(--m);font-size:clamp(24px,3.3vw,60px);line-height:1.03;letter-spacing:-.042em;font-weight:600;max-width:21em;text-wrap:balance}
+.more{display:flex;justify-content:space-between;align-items:baseline;gap:var(--m);margin:11vh var(--m) 0;padding:1.3vw 0 1.1vw;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(28px,5.2vw,92px);line-height:1;transition:padding .5s var(--ease)}
+@media (hover:hover){.more:hover{padding-left:.4em}}
+
+/* ───────── working hours: yours against mine ───────── */
+.hrs{margin:11vh var(--m) 0;border-top:1px solid var(--ink);padding-top:16px}
+.hrs-head{display:flex;justify-content:space-between;gap:var(--m);color:var(--mute)}
+.hrs-say{font-weight:600;font-size:clamp(20px,2.4vw,42px);line-height:1.07;letter-spacing:-.035em;margin:5vh 0;max-width:27em;min-height:2.14em;text-wrap:balance}
+.hrs-lane{position:relative;display:flex;align-items:center;height:46px;border-bottom:1px solid var(--line)}
+.hrs-lane:first-of-type{border-top:1px solid var(--line)}
+.hrs-lane>.mono{flex:none;width:11em}
+.hrs-track{position:relative;flex:1;align-self:stretch}
+.hrs-band,.hrs-ov{position:absolute;top:10px;bottom:10px}
+.hrs-band{border:1px solid var(--ink)}
+.hrs-ov{background:var(--ink)}
+.hrs-now{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.4}
+.hrs-ticks{height:30px;border:0}
+.hrs-ticks .hrs-track span{position:absolute;top:9px;transform:translateX(-50%);color:var(--mute)}
+.hrs-ticks .hrs-track span:first-child{transform:none}
+.hrs-ticks .hrs-track span:last-child{transform:translateX(-100%)}
+.hrs-cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.hrs-cities .pill{font:inherit;letter-spacing:inherit;text-transform:inherit}
+.hrs-note{margin-top:5vh;font-size:clamp(16px,1.3vw,21px);line-height:1.3;font-weight:500;letter-spacing:-.015em;max-width:44ch}
+
+/* ───────── experience ───────── */
+.xp{margin:0 var(--m);border-top:1px solid var(--ink)}
+.xp li{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:1.4vw 0 1.6vw;border-bottom:1px solid var(--line);align-items:baseline}
+.xp b{grid-column:1/5;font-size:clamp(22px,2.6vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.xp .xp-r{grid-column:5/8;font-weight:600;letter-spacing:-.01em}
+.xp .xp-d{grid-column:8/12;font-size:clamp(14px,1.1vw,17px);line-height:1.36;max-width:40ch}
+.xp .mono{grid-column:12/13;text-align:right;white-space:nowrap}
+
+/* ───────── profile page ───────── */
+.profile-page{background:var(--paper)}
+.pf-head{padding:calc(var(--m)*.72 + 15vh) 0 2vh}
+.pf-head .sec-head{color:var(--mute);margin-bottom:5vh}
+.pf-h{padding:0 var(--m);font-size:clamp(54px,15.5vw,300px);margin-left:-.05em}
+.pf-intro{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr;gap:0 var(--m);padding:0 var(--m);margin-top:9vh;align-items:start}
+.pf-intro .pf-lead{grid-column:1/9;grid-row:1;font-size:clamp(24px,3.3vw,60px);line-height:1.03;letter-spacing:-.042em;font-weight:600;text-wrap:balance}
+.pf-intro .pf-side{grid-column:1/9;grid-row:2;align-self:end;display:grid;grid-template-columns:repeat(8,1fr);gap:0 var(--m);align-items:end;margin-top:6vh}
+.pf-more{grid-column:1/5;font-size:clamp(16px,1.3vw,21px);line-height:1.3;font-weight:500;letter-spacing:-.015em;max-width:38ch}
+.pf-pills{grid-column:5/9;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.pf-photo{grid-column:9/13;grid-row:1/3;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-top:.35em}
+.pf-sec{padding:calc(var(--m)*1.2) 0 11vh}
+.pf-sec>.sec-head{color:var(--mute);margin-bottom:7vh}
+.pf-sec .of,.pf-sec .aw{margin-top:0}
+.pf-sec .hrs{margin-top:0;border-top:0;padding-top:0}
+.pf-sec .hrs-say{margin-top:0}
+.pf-cols{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m)}
+.pf-cols.is-4>div{grid-column:span 3}
+.pf-cols>div{grid-column:span 4;border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:14px;align-content:start}
+.pf-cols .mono{color:var(--mute)}
+.pf-cols p{font-size:clamp(17px,1.5vw,24px);line-height:1.14;letter-spacing:-.025em;font-weight:600}
+.pf-cols p small{display:block;font-size:.72em;font-weight:500;letter-spacing:-.01em;opacity:.6;margin-top:2px}
+.pf-life{padding:0 var(--m);font-size:clamp(20px,2.4vw,42px);line-height:1.07;letter-spacing:-.035em;font-weight:600;max-width:27em;text-wrap:balance}
+
+/* profile: lists set tighter, so What I do and Awards read as lists, not posters */
+.pf-sec .of li{padding:18px 0 20px}
+.pf-sec .of h3{font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em;line-height:1.1}
+.pf-sec .of h3{grid-column:2/5}.pf-sec .of p{grid-column:5/9}.pf-sec .of-proof{grid-column:9/13}
+.pf-sec .aw li{padding:16px 0 18px}
+.pf-sec .aw li>b{grid-column:1/3;font-size:clamp(20px,1.75vw,30px);letter-spacing:-.035em}
+.pf-sec .aw li>.aw-d{grid-column:3/13;font-size:clamp(15px,1.2vw,19px);line-height:1.3;font-weight:500;letter-spacing:-.02em;margin:0}
+@media (max-width:760px){.pf-sec .aw li>b,.pf-sec .aw li>.aw-d{grid-column:1/13}.pf-sec .aw li>.aw-d{margin-top:6px}}
+
+@media (max-width:980px){
+  .glance{grid-template-columns:repeat(2,1fr);gap:26px var(--m)}
+  .of li{padding:18px 0 20px}
+  .of h3{grid-column:2/13}
+  .of p{grid-column:2/13;margin-top:8px;max-width:none}
+  .of-proof{grid-column:2/13;justify-content:flex-start;margin-top:14px}
+  .pf-sec .of h3,.pf-sec .of p,.pf-sec .of-proof{grid-column:2/13}
+  .clients{display:block}.clients p{margin-top:16px}
+  .xp li{padding:16px 0 18px}
+  .xp b{grid-column:1/13}.xp .mono{grid-column:1/13;grid-row:2;text-align:left;margin-top:8px;color:var(--mute)}
+  .xp .xp-r{grid-column:1/13;margin-top:10px}.xp .xp-d{grid-column:1/13;margin-top:6px;max-width:none}
+  .pf-intro{display:block}.pf-intro .pf-side{display:block;margin-top:5vh}.pf-pills{margin-top:4vh}.pf-more{max-width:none}.pf-photo{width:72%;margin:5vh 0 0}
+  .pf-cols{display:block}.pf-cols>div{margin-bottom:5vh}
+}
+@media (max-width:760px){
+  .aw li>:nth-child(2){grid-column:2/13}
+  .aw li>:nth-child(3){grid-column:2/11;margin-top:6px}
+  .aw li>:nth-child(4){grid-column:11/13}
+  .hrs-lane>.mono{width:5.2em}
+  .hrs-lane>.mono i{display:none}
+  .hrs-ticks>.mono:first-child{visibility:hidden}
+  .hrs-head span:last-child{display:none}
+  .pf-head{padding-top:calc(var(--m)*.72 + 11vh)}
+}
+
+@media print{
+  .nav,.cursor,.curtain,.menu,.hrs-cities,.pf-pills,.foot-grid,.more{display:none!important}
+  html,body,.profile-page{background:#fff!important}
+  .pf-head{padding:0 0 24pt}.pf-sec{padding:14pt 0 20pt;break-inside:avoid}
+  .pf-h{font-size:64pt}.pf-intro .pf-lead,.hrs-say,.pf-life{font-size:15pt}
+  .of h3,.xp b{font-size:15pt}.aw li>:nth-child(2){font-size:20pt}.clients p{font-size:15pt}
+  .pill{height:auto;padding:1pt 6pt}
+  .foot{background:#fff!important;color:#000!important;padding:14pt var(--m)}.foot .mail{font-size:20pt}
+}

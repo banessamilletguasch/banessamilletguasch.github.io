@@ -1,0 +1,158 @@
+/* Marea — case layer. Dark, silver, and whatever colour the poster in front happens to be. */
+html.mr-doc{background:#06070b}
+.mr{background:var(--bg)}
+.mr em[lang],.mr strong[lang]{font-style:italic}
+.mr-hero .c-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.mr-hero .c-hero-shade{background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 50%),linear-gradient(to bottom,rgba(2,4,18,.72),rgba(2,4,18,0) 32%)}
+
+/* posters */
+.mr-posters{background:var(--pc,#0b0d14)!important;transition:none}
+.mr-posters .c-gal-track{height:80vh;gap:3vw}
+.mr-posters .c-gal-track figure{background:none;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mr-posters .c-gal-track figcaption{display:none}
+.mr-posters .c-gal-head{opacity:1;color:#fff;mix-blend-mode:difference}
+
+/* films */
+.mr-films{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 13vh}
+.mr-film{margin:0;position:relative}
+.mr-film>div{aspect-ratio:3/4;overflow:hidden;background:#000;cursor:pointer}
+.mr-film video{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.mr-film:hover video{transform:scale(1.04)}
+.mr-films.has-on .mr-film:not(.on) video{filter:brightness(.38)}
+.mr-film figcaption{padding:16px var(--m) 0;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.mr-film figcaption .mono:first-child{grid-column:1/3;opacity:.55}
+.mr-film figcaption b{font-weight:600;font-size:clamp(17px,1.5vw,26px);line-height:1.1;letter-spacing:-.02em}
+.mr-like{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 12px;display:inline-flex;gap:7px;align-items:center;transition:background .3s,color .3s,transform .3s var(--ease)}
+.mr-like i{font-style:normal;font-size:13px;line-height:1}
+.mr-like:hover{background:#fff;color:#000}
+.mr-like.no{animation:mr-no .5s var(--ease)}
+@keyframes mr-no{0%{transform:translateX(0)}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}100%{transform:none}}
+.mr-hint{padding:0 var(--m);margin:3vh 0 13vh;opacity:.5}
+.mr-toast{position:fixed;z-index:30;left:50%;bottom:6vh;transform:translate(-50%,20px);background:#fff;color:#000;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .35s,transform .5s var(--ease);white-space:nowrap}
+.mr-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* loops + landing */
+.mr-loops{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m);margin:0 0 11vh}
+.mr-loops figure{margin:0}
+.mr-loops video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#000}
+.mr-loops figcaption{padding-top:10px;opacity:.55}
+.mr-header{margin:0 0 var(--m);overflow:hidden;background:#000}
+.mr-header video{display:block;width:100%;aspect-ratio:1200/442;object-fit:cover}
+.mr-cap{padding-bottom:6vh}
+.mr-landing{margin:0 auto 13vh;width:min(calc(100% - 2*var(--m)),1200px);overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14);background:#fff}
+.mr-landing img{display:block;width:100%;height:auto;will-change:transform}
+.mr .c-full{margin-bottom:var(--m)}
+.mr .c-full + .mr-cap{padding-bottom:9vh}
+
+/* Stand: the three walls, all to the same scale (wall B = 710 cm = full width) */
+.mr-stand{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--m) 0;padding:0 var(--m);margin:0 0 13vh}
+.mr-stand figure{margin:0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.mr-stand img{display:block;width:100%;height:auto}
+.mr-wall-b{flex:0 0 100%}
+.mr-wall-a{flex:0 0 21.831%;margin-right:var(--m)!important}
+.mr-wall-c{flex:0 0 42.958%}
+
+@media (max-width:760px){
+  .mr-posters .c-gal-track{height:62vh;gap:5vw}
+  .mr-films{grid-template-columns:1fr;gap:5vh}
+  .mr-film>div{aspect-ratio:16/10}
+  .mr-loops{grid-template-columns:1fr 1fr}
+  .mr-loops figure:nth-child(3){grid-column:1/3}
+  .mr-toast{white-space:normal;text-align:center;width:max-content;max-width:86vw}
+}
+
+.mr .c-full:last-of-type{margin-bottom:13vh}
+
+/* six of the nine posters, flat, and the same posters out in the street */
+.mr-six{display:grid;grid-template-columns:repeat(9,1fr);gap:calc(var(--m)*.5);padding:0 var(--m);margin:0 0 var(--m)}
+.mr-six figure{margin:0;overflow:hidden}
+.mr-six img{display:block;width:100%;height:auto}
+.mr-six:not(.is-seq) .mr-pin,.mr-six:not(.is-seq) .mr-frame{display:contents}
+.mr-six:not(.is-seq) .mr-ripple,.mr-six:not(.is-seq) .mr-count{display:none}
+/* the tide: one frame, each poster opening from the watch outwards, its ring carrying on across the page */
+.mr-six.is-seq{display:block;height:520vh;padding:0;margin:0 0 11vh}
+.mr-six.is-seq .mr-pin{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mr-six.is-seq .mr-frame{position:absolute;left:50%;top:50%;height:min(82vh,82svh,116vw);aspect-ratio:1273/1800;transform:translate(-50%,-50%);background:#111}
+.mr-six.is-seq figure{position:absolute;inset:0}
+.mr-six.is-seq figure img{width:100%;height:100%;object-fit:cover}
+.mr-ripple{position:absolute;left:0;top:0;border:1px solid #fff;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity}
+.mr-count{position:absolute;right:var(--m);bottom:var(--m);color:#fff;opacity:.6}
+.mr-count b{font-weight:inherit;opacity:1}
+.mr-row{display:flex;gap:var(--m);padding:0 var(--m);margin:0 0 11vh}
+.mr-row figure{flex:var(--a) 1 0;min-width:0;margin:0;overflow:hidden;background:#000}
+.mr-row figure:nth-child(2){flex-grow:var(--b)}
+.mr-row img{display:block;width:100%;height:auto}
+.mr .mr-landing{margin-bottom:11vh}
+@media (max-width:760px){
+  .mr-six{grid-template-columns:repeat(3,1fr);gap:8px}
+  .mr-row{flex-direction:column}
+  .mr-row figure{flex:none}
+}
+
+/* the claim, as the thesis of the case */
+.mr .c-quote.mr-claim{font-size:clamp(54px,11vw,230px);line-height:.9;letter-spacing:-.058em}
+
+/* Christmas: four ten-second films, a quarter of a loop apart, so the claim travels round the grid */
+.mr-xmas{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:0 0 13vh}
+.mr-xmas figure{margin:0;background:#000}
+.mr-xmas figure{position:relative;cursor:pointer}
+.mr-xmas video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .5s}
+.mr-xmas.has-on figure:not(.on) video{filter:brightness(.38)}
+.mr-xmas figure::after{content:'';position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .4s var(--ease),transform .5s var(--ease),opacity .4s;pointer-events:none}
+.mr-xmas figure::before{content:'';position:absolute;left:50%;top:50%;z-index:1;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;transition:border-color .4s,transform .5s var(--ease),opacity .4s;pointer-events:none}
+.mr-xmas figure.on::after,.mr-xmas figure.on::before{opacity:0;transform:scale(.8)}
+.mr-xmas figure:has(video[controls])::after,.mr-xmas figure:has(video[controls])::before{display:none}
+@media (hover:hover){
+  .mr-xmas figure:not(.on):hover::after{background:#fff;transform:scale(1.08)}
+  .mr-xmas figure:not(.on):hover::before{border-left-color:#000}
+}
+@media (max-width:760px){.mr-xmas figure::after{width:56px;height:56px;margin:-28px 0 0 -28px}}
+
+/* landing: the whole page, scrolling inside its own window */
+.mr-bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#14161c;color:rgba(255,255,255,.62)}
+.mr-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.mr-page{height:min(calc((100vw - 2*var(--m))*.6),calc(100vh - 170px));overflow:hidden}
+.reduced-motion .mr-page,.no-motion-engine .mr-page{overflow-y:auto}
+
+/* stand: the wall to scale, with someone 1.70 m tall in front of it */
+.mr-wall{position:relative;flex:0 0 100%}
+.mr-wall::after{content:'';position:absolute;left:calc(-1*var(--m));right:calc(-1*var(--m));bottom:0;height:1px;background:rgba(255,255,255,.34)}
+.mr-human{position:absolute;left:86%;bottom:0;height:56.67%;width:auto;fill:#fff;z-index:2}
+@media (max-width:760px){
+  .mr .c-quote.mr-claim{font-size:17vw}
+  .mr-xmas{grid-template-columns:1fr}
+  .mr-page{height:min(120vw,calc(100vh - 190px))}
+}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .mr-films{gap:3vh}
+  .mr-films{margin:0 0 6.5vh}
+  .mr-hint{margin:3vh 0 6.5vh}
+  .mr-loops{margin:0 0 5.5vh}
+  .mr-cap{padding-bottom:3vh}
+  .mr-landing{margin:0 auto 6.5vh}
+  .mr .c-full + .mr-cap{padding-bottom:4.5vh}
+  .mr-stand{margin:0 0 6.5vh}
+  .mr .c-full:last-of-type{margin-bottom:6.5vh}
+  .mr-row{margin:0 0 5.5vh}
+  .mr .mr-landing{margin-bottom:5.5vh}
+  .mr-xmas{margin:0 0 6.5vh}
+}
+
+/* the nine posters together, after the one-by-one sequence */
+.mr-nine{display:grid;grid-template-columns:repeat(9,1fr);gap:calc(var(--m)*.35);padding:0 var(--m);margin:0 0 var(--m)}
+.mr-nine figure{margin:0;overflow:hidden;background:#111}
+.mr-nine img{display:block;width:100%;height:auto}
+/* the television figures of the campaign */
+.mr-num{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:0 0 11vh}
+.mr-num div{grid-column:span 3;display:grid;gap:12px;align-content:start;border-top:1px solid rgba(255,255,255,.24);padding-top:14px}
+.mr-num div:first-child{grid-column:4/7}
+.mr-num b{font-weight:600;font-size:clamp(54px,8.2vw,150px);line-height:.86;letter-spacing:-.06em;margin-left:-.04em}
+.mr-num span{opacity:.6}
+@media (max-width:760px){
+  .mr-nine{grid-template-columns:repeat(3,1fr);gap:6px}
+  .mr-num{grid-template-columns:repeat(3,1fr);gap:0 12px;margin:0 0 6.5vh}
+  .mr-num div,.mr-num div:first-child{grid-column:auto}
+  .mr-num b{font-size:11.5vw}
+}

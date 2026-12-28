@@ -1,0 +1,164 @@
+/* Asirox — the logo, before and after, and the brand-system spread */
+
+/* static layout (no motion): before and after side by side */
+.ax-mark{background:var(--paper);color:var(--ink);margin:2vh 0 0}
+.ax-pin{padding:9vh var(--m) 10vh;display:flex;flex-direction:column;gap:7vh}
+.ax-top{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);color:var(--mute)}
+.ax-top>span:nth-child(1){grid-column:1/4}
+.ax-top>span:nth-child(2){grid-column:4/10}
+.ax-top>span:nth-child(3){grid-column:10/13;text-align:right}
+.ax-state{display:none}
+.ax-stage{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:end}
+.ax-fig{display:grid;gap:3vh;align-content:end}
+.ax-fig img,.ax-svg{width:100%;height:auto;display:block}
+.ax-fig figcaption{color:var(--mute)}
+.ax-svg{overflow:visible}
+.ax-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);border-top:1px solid var(--line);padding-top:18px}
+.ax-notes li{display:flex;gap:.9em}
+.ax-notes li span{color:var(--mute)}
+
+/* live: one stage, the old mark turns into the new one as you scroll */
+.ax-mark.is-live{height:320vh;margin:0}
+.ax-mark.is-live .ax-pin{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--m)*.72 + 92px) var(--m) calc(var(--m) + 92px);justify-content:space-between;gap:0}
+.ax-mark.is-live .ax-state{display:block;position:relative;height:1.3em;overflow:hidden}
+.ax-mark.is-live .ax-state b{position:absolute;left:0;top:0;font-weight:400;color:var(--ink);transition:transform .7s var(--ease)}
+.ax-mark.is-live .ax-state b+b{transform:translateY(110%)}
+.ax-mark.is-live.is-after .ax-state b:first-child{transform:translateY(-110%)}
+.ax-mark.is-live.is-after .ax-state b+b{transform:none}
+.ax-mark.is-live .ax-stage{display:block;position:relative;width:min(80vw,1240px,calc((100svh - 250px)*2.6));margin:0 auto;aspect-ratio:706/150}
+.ax-mark.is-live .ax-fig{position:absolute;left:0;top:0;width:100%;display:block}
+.ax-mark.is-live .ax-fig figcaption{display:none}
+/* the old mark sits on the same baseline and the same width as the new one */
+.ax-mark.is-live .ax-before{left:.708%;width:106.35%;margin-top:-7.27%}
+.ax-mark.is-live .ax-notes li{opacity:.22;transition:opacity .5s var(--ease)}
+.ax-mark.is-live .ax-notes li.is-on{opacity:1}
+
+/* system spread */
+.ax-sys{display:grid;grid-template-columns:repeat(12,1fr);gap:calc(var(--m)*.5);padding:0 var(--m);margin:0 0 calc(var(--m)*.5)}
+.ax-tile{position:relative;grid-column:span 6;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.ax-tile.is-wide{grid-column:span 8;aspect-ratio:auto}
+.ax-tile.is-wide+.ax-tile{grid-column:span 4;aspect-ratio:auto}
+.ax-tile.is-paper{background:#fff;color:var(--ink)}
+.ax-tile.is-grey{background:#e3e3e1;color:var(--ink)}
+.ax-tile.is-ink{background:#0b0b0c;color:#fff}
+.ax-tile>img{width:54%;height:auto}
+.ax-tile figcaption{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:1em;opacity:.55}
+.ax-tile.is-wide{padding:9% 6% 12%}
+.ax-clear{width:100%;height:auto;overflow:visible}
+.ax-clear .ax-zone{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:.55}
+.ax-clear .ax-box{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.2}
+.ax-clear .ax-u{fill:rgba(8,8,8,.05);stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
+.ax-clear .ax-t{font-family:var(--mono);font-size:30px;text-anchor:middle;dominant-baseline:middle;fill:currentColor;opacity:.6}
+.ax-iso{width:30%;height:auto}
+.ax-sys+.c-full{margin-top:0}
+
+/* machines: a diptych, tight on the object */
+.ax-dip{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:0 0 12vh;align-items:start}
+.ax-dip figure:nth-child(1){grid-column:2/7}
+.ax-dip figure:nth-child(2){grid-column:7/12;margin-top:14vh}
+.ax-dip-m{aspect-ratio:4/5;overflow:hidden}
+.ax-dip video{width:100%;height:100%;object-fit:cover}
+.ax-dip figcaption{display:flex;justify-content:space-between;padding-top:12px;color:var(--mute)}
+
+/* the campaign website */
+.ax-web{position:relative;background:#0c0c0c;color:#fff;padding:16vh 0 var(--m);margin:0 0 14vh;overflow:hidden}
+.ax-web::before{content:"";position:absolute;left:0;right:0;top:0;height:150vh;pointer-events:none;background:radial-gradient(58% 46% at 50% 62%,rgba(190,132,98,.2),transparent 70%)}
+.ax-web-head{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:end;margin-bottom:6vh}
+.ax-web-head>.mono:first-child{grid-column:1/4;color:rgba(255,255,255,.5);align-self:start}
+.ax-web-head h2{grid-column:4/11;font-size:clamp(56px,10.5vw,200px);text-transform:none;letter-spacing:-.06em;color:#fff}
+.ax-web-head a{grid-column:11/13;text-align:right;border-bottom:0;color:#fff}
+.ax-web-head a:hover{text-decoration:underline}
+.ax-web-stage{position:relative;padding:0 var(--m);perspective:2200px;perspective-origin:50% 0}
+.ax-tilt{transform-origin:50% 100%;will-change:transform}
+.ax-slide{margin:0 auto;max-width:1560px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 70px 140px -40px rgba(0,0,0,.9)}
+.ax-slide img{display:block;width:100%;height:auto}
+.ax-cat{margin-bottom:0;padding-bottom:4vh}
+.ax-site{padding:12vh 0 14vh}
+.ax-site::before{display:none}
+.ax-site .ax-web-head h2{font-size:clamp(36px,5vw,96px)}
+.ax-site .ax-browser{max-width:1180px}
+.ax-browser{margin:0 auto;max-width:1560px;border-radius:14px;overflow:hidden;background:#eee;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 70px 140px -40px rgba(0,0,0,.9);transform-origin:50% 100%;will-change:transform}
+.ax-browser-bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#1a1a1a}
+.ax-browser-bar i{width:10px;height:10px;border-radius:50%;background:#3a3a3a}
+.ax-browser-bar span{margin:0 auto;padding:5px 22px;margin-right:calc(50% - 110px);border-radius:20px;background:#262626;color:rgba(255,255,255,.6);text-transform:none;letter-spacing:.02em}
+.ax-browser video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ax-wall{position:relative;height:min(120vh,84vw);margin:10vh 0 12vh;overflow:hidden}
+.ax-wall::before,.ax-wall::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:1;pointer-events:none}
+.ax-wall::before{top:0;background:linear-gradient(#0c0c0c,rgba(12,12,12,0))}
+.ax-wall::after{bottom:0;background:linear-gradient(rgba(12,12,12,0),#0c0c0c)}
+.ax-wall-plane{position:absolute;left:50%;top:50%;width:170vw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;transform:translate(-50%,-50%) rotateX(54deg) rotateZ(-32deg)}
+.ax-wall-col{display:flex;flex-direction:column;gap:1.5vw;will-change:transform}
+.ax-wall-col:nth-child(even){margin-top:-9vw}
+.ax-wall-col img{display:block;width:100%;height:auto;border-radius:.7vw;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.ax-web-details{position:relative;display:flex;flex-direction:column;gap:calc(var(--m)*.5);padding:0 var(--m)}
+.ax-row{display:flex;gap:calc(var(--m)*.5)}
+.ax-d{position:relative;flex:var(--r) 1 0;aspect-ratio:var(--r);margin:0;min-width:0;border-radius:10px;overflow:hidden;background:#eee}
+.ax-d::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.ax-d img{display:block;width:100%;height:100%;object-fit:cover}
+.ax-d.is-pad{display:grid;place-items:center;padding:0 3%}
+.ax-d.is-pad img{height:auto}
+
+.ax-kv{margin:0 0 11vh;padding:0 var(--m)}
+.ax-kv img{display:block;width:100%;height:auto}
+.ax-light{margin-bottom:11vh}
+/* the launches, as an index: the name holds still while its pieces go past */
+.ax-launch{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:0 0 11vh}
+.ax-launch-ix{grid-column:1/5;align-self:start;position:sticky;top:24vh;list-style:none;margin:0;padding:0}
+.ax-launch-ix li{font-size:clamp(30px,3.7vw,66px);line-height:1.02;letter-spacing:-.03em;opacity:.16;transition:opacity .6s cubic-bezier(.2,.7,.2,1)}
+.ax-launch-ix li.is-on{opacity:1}
+.ax-launch-g{grid-column:5/13;display:flex;flex-direction:column;gap:11vh}
+.ax-launch .ax-web-details{padding:0;margin:0}
+@media (max-width:760px){
+  .ax-launch{display:block}
+  .ax-launch-ix{position:sticky;top:52px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0 12px;margin:0 0 4vh;background:var(--bg,#f4f3f1)}
+  .ax-launch-ix li{font-size:22px}
+  .ax-launch-g{gap:8vh}
+}
+.ax-light .ax-d{border-radius:0;background:var(--bg)}
+.ax-light .ax-d::after{display:none}
+@media (max-width:760px){
+  .ax-dip{display:block}.ax-dip figure+figure{margin-top:7vh}
+  .ax-web{padding:10vh 0 var(--m)}.ax-site{padding:8vh 0 10vh}.ax-slide{border-radius:8px}
+  .ax-web-head{display:block}.ax-web-head h2{margin:2vh 0}.ax-web-head a{display:block;text-align:left}
+  .ax-browser{border-radius:8px}.ax-browser-bar{height:26px}.ax-browser-bar i{width:7px;height:7px}.ax-browser-bar span{display:none}
+  .ax-wall{height:110vw;margin:6vh 0 8vh}.ax-wall-plane{width:260vw;gap:3vw}.ax-wall-col{gap:3vw}.ax-wall-col img{border-radius:1.4vw}
+  .ax-row{flex-direction:column}.ax-d{flex:none;border-radius:6px}.ax-d.is-pad{padding:9% 4%}
+  .ax-stage{grid-template-columns:1fr;gap:7vh}
+  .ax-notes{grid-template-columns:1fr 1fr;row-gap:12px}
+  .ax-top>span:nth-child(1){grid-column:1/5}.ax-top>span:nth-child(2){grid-column:5/10}
+  .ax-mark.is-live{height:260vh}
+  .ax-mark.is-live .ax-stage{width:88vw}
+  .ax-sys{display:block}
+  .ax-tile,.ax-tile.is-wide,.ax-tile.is-wide+.ax-tile{aspect-ratio:4/3;margin-bottom:calc(var(--m)*.5)}
+  .ax-tile.is-wide{aspect-ratio:auto;padding:12% 5% 18%}
+  .ax-tile figcaption{left:12px;right:12px;bottom:10px}
+}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .ax-stage{gap:3.5vh}
+  .ax-dip{margin:0 0 6vh}
+  .ax-dip figure:nth-child(2){margin-top:7vh}
+  .ax-web{padding:5vh 0 var(--m)}
+  .ax-web{margin:0 0 7vh}
+  .ax-web-head{margin-bottom:3vh}
+  .ax-site{padding:4vh 0 5vh}
+  .ax-wall{margin:3vh 0 4vh}
+  .ax-kv{margin:0 0 5.5vh}
+  .ax-light{margin-bottom:5.5vh}
+  .ax-launch{margin:0 0 5.5vh}
+  .ax-launch-g{gap:4vh}
+  .ax-dip figure+figure{margin-top:3.5vh}
+}
+
+/* one sentence under the titles of the sales deck and the web */
+.ax-web-p{grid-column:4/9;margin-top:2.2vh;font-size:clamp(16px,1.35vw,22px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:rgba(255,255,255,.86)}
+.ax-web-p em{font-style:normal}
+@media (max-width:980px){.ax-web-p{margin:0 0 2.4vh;max-width:34em}}
+
+/* the sales deck and the web are one dark block, with no paper band between them */
+.ax-cat{margin-bottom:0}
+/* phones: the launch names stay in place instead of following the scroll over the images */
+@media (max-width:980px){.ax-launch-ix{position:static}}
+/* tablets: the link under the title, so its address is never cut */
+@media (min-width:761px) and (max-width:1100px){.ax-web-head h2{grid-column:4/13}.ax-web-head a{grid-column:4/13;text-align:left;margin-top:2vh;white-space:nowrap}}

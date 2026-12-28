@@ -1,0 +1,181 @@
+/* Hysteria in Boothill — case layer.
+   Everything here is borrowed from the work: the black, the red/cyan fault, the portal.
+   --sv is the scroll speed: while the page moves, the big type slips out of register. */
+html.hy-doc{background:#02090d}
+.hy{--cy:#00f0f6;--rd:#ff1433;--dim:rgba(255,255,255,.52);--sv:0px;background:var(--bg)}
+.hy ::selection{background:var(--cy);color:#000}
+.hy [data-split]{text-shadow:var(--sv) 0 0 rgba(255,20,51,.9),calc(var(--sv)*-1) 0 0 rgba(0,240,246,.9)}
+
+/* ───────── the portal (hero) ───────── */
+.h-hero{position:relative;height:165vh;background:#000;color:#fff}
+.h-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--x:50%;--y:63%;--r:12vw;--split:0px;--ro:0}
+.h-kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.h-dark{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--x) var(--y),rgba(2,9,13,0) calc(var(--r)*.84),rgba(2,9,13,.88) var(--r),#02090d calc(var(--r)*1.2))}
+.h-ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);
+  border-radius:50%;border:2px solid var(--cy);mix-blend-mode:screen;opacity:var(--ro);pointer-events:none;filter:blur(.6px)}
+.h-ring-c{transform:translateX(calc(var(--split)*-1))}
+.h-ring-r{border-color:var(--rd);transform:translateX(var(--split))}
+.h-logo{position:absolute;left:50%;top:25%;width:min(56vw,920px);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.h-pin .c-title{mix-blend-mode:difference}
+.h-pin .c-hero-top,.h-pin .c-sub,.h-pin .c-scroll{mix-blend-mode:difference}
+
+/* ───────── page skin ───────── */
+.hy .c-body{background:var(--bg);color:var(--fg)}
+.hy .c-ch>.mono,.hy .c-cap,.hy .c-split .c-split-t .mono{color:var(--dim)}
+.hy .c-full,.hy .c-duo figure,.hy .c-split .c-split-m{background:#000}
+.hy .c-gal{background:#000}
+.hy .c-facts{grid-template-columns:1fr}
+.hy .c-split .c-split-m img{width:100%;height:100%;object-fit:cover}
+.hy em[lang]{font-style:italic;font-weight:500}
+.hy .c-quote{font-size:clamp(30px,5vw,96px)}
+.hy-src{margin-top:3.2em;color:var(--dim);font-size:11px!important;line-height:1.6!important;letter-spacing:.04em!important;font-weight:400!important;max-width:60em}
+.hy-src a{border-bottom:1px solid rgba(255,255,255,.25)}
+.hy-src a:hover{color:#fff;border-color:#fff}
+
+/* ───────── logo ───────── */
+.hy-logo{background:#000;margin:0 0 11vh}
+.hy-logo-main{height:min(92vh,58vw);display:grid;place-items:center;overflow:hidden}
+.hy-logo-main img{width:min(96vw,1800px)}
+.hy-logo .c-cap{padding-bottom:14px}
+.hy-detail{height:min(92vh,56.3vw)}
+.hy-versions{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m);margin:0 0 13vh}
+.hy-versions img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.hy-versions figcaption{color:var(--dim);padding-top:10px}
+
+/* ───────── anatomy of the teaser ───────── */
+.hy-anat{position:relative;height:300vh;background:#000;margin:0 0 11vh}
+.hy-anat-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:center}
+.hy-anat-steps{grid-column:1/4;align-self:end;padding-bottom:calc(var(--m) + 6vh);display:grid;gap:9px}
+.hy-anat-steps li{opacity:.3;transition:opacity .4s;display:flex;gap:1.6em}
+.hy-anat-steps li.on{opacity:1}
+.hy-anat-steps li span{opacity:.6}
+.hy-anat-frame{grid-column:4/10;justify-self:center;position:relative;overflow:hidden;background:#000;height:min(80vh,calc(50vw*15/17));aspect-ratio:17/15}
+.hy-anat-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hy-anat-frame .l-src{position:absolute;inset:0;transform-origin:50% 47.7%;will-change:transform;isolation:isolate}
+.hy-anat-frame .l-kid{mix-blend-mode:multiply;opacity:0}
+.hy-anat-frame .l-art{opacity:0}
+.hy-anat-frame .l-date{transform:translateX(.9%) scale(1.03);transform-origin:50% 45%}
+.hy-anat-frame.cut{animation:hy-cut .26s steps(1) 1}
+@keyframes hy-cut{0%{transform:translateX(-12px);filter:saturate(2.4) contrast(1.3)}30%{transform:translateX(9px)}55%{transform:translateX(-4px);filter:none}80%{transform:translateX(2px)}100%{transform:none}}
+.hy-anat-note{grid-column:10/13;align-self:end;padding-bottom:calc(var(--m) + 6vh);display:grid;gap:9px;text-align:right;color:var(--dim)}
+
+/* ───────── motion ───────── */
+.hy-motion{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:0 0 13vh;align-items:end}
+.hy-motion figure:nth-child(1){grid-column:1/6}
+.hy-motion figure:nth-child(2){grid-column:6/13}
+.hy-motion figure>div{overflow:hidden;background:#000}
+.hy-motion figure:nth-child(1)>div{aspect-ratio:640/655}
+.hy-motion figure:nth-child(2)>div{aspect-ratio:2000/1466}
+.hy-motion img,.hy-motion video{width:100%;height:100%;object-fit:cover}
+.hy-motion figcaption{color:var(--dim);padding-top:10px}
+
+/* ───────── campaign mock-ups: real artwork warped onto real scenes ───────── */
+.mk{position:relative;overflow:hidden;background:#000;margin:0}
+.mk-in{position:absolute;inset:0;will-change:transform}
+.mk-photo{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.mk-art,.mk-bloom{position:absolute;left:0;top:0;transform-origin:0 0;background:#000 center/cover no-repeat;backface-visibility:hidden}
+.mk-lit{filter:brightness(1.06) contrast(1.03)}
+.mk-lit::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 30%),linear-gradient(to bottom,rgba(0,0,0,0) 78%,rgba(0,0,0,.2));box-shadow:inset 0 0 0 4px rgba(0,0,0,.6)}
+.mk-bloom{filter:blur(46px) brightness(1.3) saturate(1.25);opacity:.4;mix-blend-mode:screen;pointer-events:none}
+.mk-print{filter:brightness(.9) contrast(.9) saturate(.86) blur(.7px)}
+.mk-print::before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mk-print::after{content:"";position:absolute;inset:0;background:linear-gradient(172deg,rgba(255,210,165,.2),rgba(255,210,165,0) 60%)}
+.mk-print+.mk-bloom{display:none}
+.mk-full{margin:0 0 11vh}
+.mk-cap{padding-bottom:11vh}
+.mk-duo{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:0 0 11vh;align-items:start}
+.mk-duo>div:nth-child(1){grid-column:1/7}
+.hy-mock{margin:0 auto 13vh;width:min(72vw,1000px);aspect-ratio:2631/2665;overflow:hidden}
+.hy-mock img{width:100%;height:100%;object-fit:cover}
+.mk-duo>div:nth-child(2){grid-column:7/13;margin-top:18vh}
+.mk-note{display:flex;justify-content:space-between;padding-top:10px;color:var(--dim)}
+.mk-credit{padding:0 var(--m);margin:-7vh 0 13vh;color:var(--dim);text-align:right}
+.hy-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--m)*1.6);padding:0 var(--m);max-width:1240px;margin:4vh auto 13vh;align-items:start}
+.ph:nth-child(2){margin-top:9vh}
+.ph-s{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:7px solid #14181b;box-shadow:0 0 0 1.5px #343a40,0 50px 90px rgba(0,0,0,.65)}
+.ph-s img{width:100%;height:100%;object-fit:cover}
+.ph-s::before{content:"";position:absolute;z-index:2;left:12px;right:12px;top:12px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,.95) 0 32%,transparent 32% 34%,rgba(255,255,255,.4) 34% 66%,transparent 66% 68%,rgba(255,255,255,.4) 68% 100%)}
+.ph:nth-child(2) .ph-s::before{background:linear-gradient(90deg,rgba(255,255,255,.95) 0 32%,transparent 32% 34%,rgba(255,255,255,.95) 34% 66%,transparent 66% 68%,rgba(255,255,255,.4) 68% 100%)}
+.ph:nth-child(3) .ph-s::before{background:linear-gradient(90deg,rgba(255,255,255,.95) 0 32%,transparent 32% 34%,rgba(255,255,255,.95) 34% 66%,transparent 66% 68%,rgba(255,255,255,.95) 68% 100%)}
+.ph figcaption{color:var(--dim);padding-top:14px}
+@media (max-width:760px){
+  .mk-duo{display:block}.mk-duo>div:nth-child(2){margin-top:calc(var(--m)*2)}
+  .hy-phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--m);padding:0 var(--m) 10px;-webkit-overflow-scrolling:touch}
+  .ph{flex:0 0 62vw;scroll-snap-align:center}.ph:nth-child(2){margin-top:0}
+  .mk-credit{text-align:left;margin-top:-5vh}
+}
+
+@media (max-width:760px){
+  .h-hero{height:150vh}
+  .hy-mock{width:calc(100% - var(--m)*2)}
+  .h-logo{width:92vw;top:22%}
+  .hy-logo-main{height:62vw}
+  .hy-detail{height:56.3vw}
+  .hy-versions{grid-template-columns:1fr;gap:calc(var(--m)*1.2)}
+  .hy-anat{height:260vh}
+  .hy-anat-pin{display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:stretch}
+  .hy-anat-steps{padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;order:2}
+  .hy-anat-steps li{gap:.7em}
+  .hy-anat-frame{height:auto;width:100%;order:1}
+  .hy-anat-note{padding:0;text-align:left;order:3}
+  .hy-motion{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--m)*1.2) var(--m)}
+  .hy-motion figure:nth-child(1),.hy-motion figure:nth-child(2){grid-column:1/3}
+}
+@media (prefers-reduced-motion:reduce){
+  .hy [data-split]{text-shadow:none}
+}
+
+/* ───────── calm media rows: pictures side by side at the same height, no pinning ───────── */
+.hy-row{display:flex;gap:var(--m);padding:0 var(--m);margin:0 0 9vh}
+.hy-row figure{flex:var(--a) 1 0;min-width:0;overflow:hidden;background:#000}
+.hy-row figure:nth-child(2){flex-grow:var(--b)}
+.hy-row figure:nth-child(3){flex-grow:var(--c)}
+.hy-row img{display:block;width:100%;height:auto}
+.hy-crops figure{aspect-ratio:7/8}
+.hy-crops img{height:100%;object-fit:cover}
+.hy-shot{margin:0 var(--m) var(--m);overflow:hidden;background:#000}
+.hy-shot img{display:block;width:100%;height:auto}
+.hy-shot+.c-ch{margin-top:9vh}
+.hy-zoom:not(.is-seq) .hy-pin,.hy-zoom:not(.is-seq) .hy-cv{display:contents}
+/* the key visual, close up: one frame, the camera stopping on each detail */
+.hy-zoom.is-seq{height:520vh;margin:0 0 9vh}
+.hy-zoom.is-seq+.c-ch{margin-top:0}
+.hy-zoom.is-seq .hy-pin{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hy-zoom.is-seq .hy-cv{display:block;position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.hy-zoom.is-seq .hy-shot{position:absolute;inset:0;margin:0}
+.hy-zoom.is-seq .hy-shot img{width:100%;height:100%}
+.hy-zoom.is-seq .hy-crops{display:block;padding:0;margin:0}
+.hy-zoom.is-seq .hy-crops figure{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);margin:0;aspect-ratio:auto;opacity:0;background:none;will-change:opacity}
+.hy-zoom.is-seq .hy-crops img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent var(--mt,0%),#000 calc(var(--mt,0%) + 10%),#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent var(--mt,0%),#000 calc(var(--mt,0%) + 10%),#000 91%,transparent);mask-composite:intersect}
+.hy .c-ch{margin-bottom:7vh}
+.hy-motion{margin-bottom:9vh}
+@media (max-width:760px){
+  .hy-row{flex-direction:column}
+  .hy-row:not(.hy-crops) figure{flex:none}
+  .hy-row.hy-crops{flex-direction:row;gap:6px}
+}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .hy-logo{margin:0 0 5.5vh}
+  .hy-versions{margin:0 0 6.5vh}
+  .hy-anat{margin:0 0 5.5vh}
+  .hy-anat-steps{padding-bottom:calc(var(--m) + 3vh)}
+  .hy-anat-note{padding-bottom:calc(var(--m) + 3vh)}
+  .hy-motion{margin:0 0 6.5vh}
+  .mk-full{margin:0 0 5.5vh}
+  .mk-cap{padding-bottom:5.5vh}
+  .mk-duo{margin:0 0 5.5vh}
+  .hy-mock{margin:0 auto 6.5vh}
+  .mk-credit{margin:-3.5vh 0 6.5vh}
+  .hy-phones{margin:4vh auto 6.5vh}
+  .mk-credit{margin-top:-3vh}
+  .hy-row{margin:0 0 4.5vh}
+  .hy-shot+.c-ch{margin-top:4.5vh}
+  .hy .c-ch{margin-bottom:3.5vh}
+  .hy-motion{margin-bottom:4.5vh}
+}
+
+.c-ch.is-end .hy-src{margin-top:0}

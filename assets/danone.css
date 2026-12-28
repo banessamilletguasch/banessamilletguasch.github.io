@@ -1,0 +1,74 @@
+/* Danone — case layer.
+   Four summers, one after another. Each year takes its colour from its own key visual,
+   and the posters that kept their pencil layout wipe from sketch to final as you scroll. */
+.dn-y{background:var(--cb);color:var(--cf);padding:10vh 0 9vh}
+.dn-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:end;margin-bottom:9vh}
+.dn-head .mono:first-child{grid-column:1/3;padding-bottom:1.1em;opacity:.62}
+.dn-head h2{grid-column:3/13;font-size:clamp(38px,7.2vw,138px);margin-left:-.05em}
+.dn-head p{grid-column:10/13;text-align:right;padding-bottom:1.1em;opacity:.62}
+.dn-y figure{margin:0;overflow:hidden}
+.dn-y img{display:block;width:100%}
+
+.dn-wide{margin:0 var(--m) var(--m)!important}
+.dn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m)}
+.dn-row figure{aspect-ratio:1414/2000}
+.dn-row img{height:100%;object-fit:cover}
+
+.dn-pair{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:start}
+.dn-pair+.dn-wide{margin-top:var(--m)!important;margin-bottom:0!important}
+.dn-wide+.dn-pair{margin-top:0}
+.dn-wipe{grid-column:1/6;position:sticky;top:calc(var(--m)*.72 + 64px);aspect-ratio:1550/2200;width:min(100%,calc((100vh - var(--m)*.72 - 64px - var(--m))*.7045));background:#fff}
+.dn-wipe img{position:absolute;inset:0;height:100%;object-fit:cover}
+.dn-wipe .dn-final{clip-path:inset(0 calc(100% - var(--p,100%)) 0 0)}
+.dn-wipe i{position:absolute;top:0;bottom:0;left:var(--p,100%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);opacity:var(--o,0)}
+.dn-side{grid-column:7/13;display:grid;gap:var(--m)}
+.dn-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:start}
+.dn-side.is-slim{grid-column:9/13}
+
+/* the two that were not summer */
+/* after the summer: the airport and Halloween as a spread, each poster on its own season's colour */
+.dn-also{display:grid;grid-template-columns:1fr 1fr;margin:0 0 13vh}
+.dn-also figure{margin:0;display:grid;place-items:center;padding:12vh var(--m);background:var(--c1)}
+.dn-also figure:nth-child(2){background:var(--c2)}
+.dn-also img{display:block;width:min(100%,400px);height:auto;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.dn-y .dn-wide.is-pan{aspect-ratio:21/9}
+.dn-y .dn-wide.is-pan img{height:100%;object-fit:cover;object-position:52% 42%}
+.dn-out{padding-top:13vh}
+
+@media (max-width:760px){
+  .dn-also figure{padding:7vh var(--m)}.dn-also img{width:100%}.dn-y .dn-wide.is-pan{aspect-ratio:4/3}
+  .dn-y{padding:9vh 0}
+  .dn-head{display:block;margin-bottom:6vh}.dn-head h2{font-size:13vw;margin:.1em 0}.dn-head p{text-align:left;padding:0}.dn-head .mono:first-child{padding:0}
+  .dn-row{grid-template-columns:1fr 1fr}.dn-row figure:first-child{grid-column:1/3}
+  .dn-pair{display:block}
+  .dn-wipe{position:relative;top:auto;width:100%;margin-bottom:var(--m)!important}
+  .dn-also figure:nth-child(1){grid-column:1/7}.dn-also figure:nth-child(2){grid-column:7/13}
+}
+
+/* the idea of each summer, one short paragraph under the year */
+.dn-idea{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin:-3vh 0 9vh}
+.dn-idea p{grid-column:3/9;font-size:clamp(18px,1.62vw,28px);line-height:1.22;letter-spacing:-.022em;font-weight:500;margin:0}
+.dn-idea em{font-style:normal}
+@media (max-width:760px){.dn-idea{display:block;margin:-2vh 0 6vh}}
+
+/* two pieces, centred */
+.dn-row.is-2{grid-template-columns:repeat(12,1fr);gap:0 var(--m)}
+.dn-row.is-2 figure:nth-child(1){grid-column:3/7}
+.dn-row.is-2 figure:nth-child(2){grid-column:7/11}
+@media (max-width:760px){.dn-row.is-2 figure:nth-child(1){grid-column:1/7}.dn-row.is-2 figure:nth-child(2){grid-column:7/13}}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .dn-y{padding:4.5vh 0}
+  .dn-head{margin-bottom:3vh}
+  .dn-also{margin:0 0 6.5vh}
+  .dn-also figure{padding:3.5vh var(--m)}
+  .dn-out{padding-top:6.5vh}
+  .dn-idea{margin:-2vh 0 3vh}
+}
+
+/* mobile: keep the pineapple surfer in frame */
+@media (max-width:760px){.c-hero .c-hero-media img{object-position:80% 50%}}
+
+/* hero: the menu sits on a light sky, so the top fades to deep blue */
+.dn-hero .c-hero-shade{background:linear-gradient(to top,rgba(0,0,0,.34),rgba(0,0,0,0) 46%),linear-gradient(to bottom,rgba(0,58,104,.66),rgba(0,58,104,0) 30%)}

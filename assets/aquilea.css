@@ -1,0 +1,226 @@
+/* Banessa Millet — Aquilea. Spots play where they sit; chapters move between paper, forest, yellow and pharmacy green. */
+.aq{--ay:#ffef02;--ag:#58b059;--an:#0c1f17}
+.aq-ch{background:var(--cb);color:var(--cf);padding:13vh 0 9vh}
+.aq-ch .c-ch>.mono{color:inherit;opacity:.58}
+.aq-ch q{quotes:"«" "»"}
+.aq-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:end;margin-bottom:9vh}
+.aq-head .mono:first-child{grid-column:1/3;padding-bottom:1.1em;opacity:.58}
+.aq-head h2{grid-column:3/13;font-size:clamp(38px,7.2vw,138px);margin-left:-.05em}
+.aq-full{margin:0 var(--m) 11vh;height:auto;aspect-ratio:var(--ar,16/9);overflow:hidden}
+figure.aq-full img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* a spot: the poster is the button; the film replaces it in place */
+.aq-spot{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,16/9)}
+.aq-spot>button{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+.aq-spot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.aq-spot>button:hover img{transform:scale(1.035)}
+.aq-spot>button:focus-visible{outline:2px solid var(--ay);outline-offset:-2px}
+.aq-pl{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:.8em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.aq-pl::before{content:"";width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94) no-repeat 56% 50%/13px 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Cpath d='M0 0l13 7.5L0 15z' fill='%230a0a0a'/%3E%3C/svg%3E");box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.aq-spot>button:hover .aq-pl::before{transform:scale(1.12)}
+.aq-spot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* the wall of spots: four across, the name shows on hover */
+.aq-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--m)*.6);padding:0 var(--m);margin-bottom:11vh}
+.aq-wall .aq-pl{left:14px;bottom:12px}
+.aq-wall .aq-pl::before{width:36px;height:36px;background-size:11px 13px}
+@media (hover:hover){.aq-wall .aq-pl{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}.aq-wall .aq-spot>button:hover .aq-pl,.aq-wall .aq-spot>button:focus-visible .aq-pl{opacity:1;transform:none}}
+
+/* storyboard sheet, pairs, trios, quads */
+.aq-board{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--m)*.5);padding:0 var(--m);margin-bottom:11vh}
+.aq-board figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#fff}
+.aq-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);padding:0 var(--m);margin-bottom:11vh;align-items:start}
+.aq-pair figure:nth-child(2){margin-top:9vh}
+.aq-pair-p{grid-template-columns:repeat(12,1fr)}
+.aq-pair-p figure:nth-child(1){grid-column:2/6}
+.aq-pair-p figure:nth-child(2){grid-column:8/12}
+.aq-trio{display:grid;gap:var(--m);padding:0 var(--m);margin-bottom:11vh;align-items:end}
+.aq-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--m)*.6);padding:0 var(--m);margin-bottom:11vh}
+.aq-quad figure{aspect-ratio:1059/596}
+.aq-pair figure{aspect-ratio:var(--ar)}
+.aq-board figure,.aq-pair figure,.aq-trio figure,.aq-quad figure{margin:0;overflow:hidden}
+.aq-board img,.aq-pair img,.aq-trio img,.aq-quad img{width:100%;height:100%;object-fit:cover;display:block}
+
+@media (max-width:760px){
+  .aq-head{display:block;margin-bottom:6vh}.aq-head h2{font-size:13vw;margin:.1em 0}.aq-head .mono:first-child{padding:0}
+  .aq-full{margin:0 0 8vh}
+  .aq-wall,.aq-board,.aq-quad{grid-template-columns:1fr 1fr;padding:0 var(--m)}
+  .aq-pair{grid-template-columns:1fr;padding:0}.aq-pair figure:nth-child(2){margin-top:0}
+  .aq-pair-p{grid-template-columns:1fr 1fr;padding:0 var(--m)}.aq-pair-p figure:nth-child(n){grid-column:auto}
+  .aq-trio{grid-template-columns:1fr!important;padding:0}
+}
+
+/* the campaign lines, set large */
+.aq-manifesto{display:grid;grid-template-columns:repeat(12,1fr);gap:.12em var(--m);padding:0 var(--m);margin-bottom:11vh}
+.aq-manifesto{gap:clamp(10px,1.1vw,22px) var(--m)}
+.aq-manifesto p{grid-column:3/12;font-size:clamp(26px,3.3vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:600;text-transform:none;margin:0}
+.aq-manifesto em{font-style:normal;color:var(--ay)}
+@media (max-width:760px){.aq-manifesto p{grid-column:1/13;font-size:7.4vw}}
+.aq-quad-g figure{aspect-ratio:1042/570}
+
+/* Respiratory: four seasonal key visuals, then the pharmacy kit on black */
+.aq-kv4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m);padding:0 var(--m);margin-bottom:12vh}
+.aq-kv4 figure{margin:0;aspect-ratio:636/900}
+.aq-plv{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh var(--m);padding:0 var(--m)}
+.aq-plv figure{margin:0;aspect-ratio:4/3}
+.aq-kv4 img,.aq-plv img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.aq-kv4{grid-template-columns:repeat(2,1fr)}.aq-plv{grid-template-columns:1fr 1fr}}
+.aq-manifesto.is-list p{font-size:clamp(20px,2.05vw,38px);line-height:1.08}
+.aq-manifesto.is-list p:nth-child(odd){grid-column:2/7}
+.aq-manifesto.is-list p:nth-child(even){grid-column:7/12}
+@media (max-width:760px){.aq-manifesto.is-list p:nth-child(n){grid-column:1/13;font-size:5.6vw}}
+.aq-row{display:flex;gap:var(--m);padding:0 var(--m);margin-bottom:11vh;align-items:flex-start}
+.aq-row>figure{margin:0;flex:1 1 0;aspect-ratio:16/9;overflow:hidden;min-width:0;background:#000}
+.aq-row video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.aq-row{flex-direction:column;gap:3vh;padding:0}.aq-row>figure{width:100%;flex:none}}
+.aq-ch[data-chapter="Six seconds"] .aq-manifesto em{color:#0a0a0a;background:var(--ay);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* —— v2: curated modules —— */
+.aq-pair figure:nth-child(2){margin-top:0}
+.aq-stills{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);padding:0 var(--m);margin-bottom:13vh}
+.aq-stills figure{margin:0;aspect-ratio:16/9;overflow:hidden}
+.aq-stills img{width:100%;height:100%;object-fit:cover;display:block}
+.aq-roll{display:grid;grid-template-columns:repeat(12,1fr);gap:1.6em var(--m);padding:0 var(--m);margin-bottom:4vh}
+.aq-roll .mono{grid-column:3/13;opacity:.58}
+.aq-roll p{grid-column:3/13;margin:0;font-size:clamp(24px,3.5vw,66px);line-height:1.08;letter-spacing:-.035em;font-weight:600;text-transform:none}
+.aq-roll p span{white-space:nowrap}
+.aq-roll p i{font-style:normal;color:var(--ay);padding:0 .08em;font-weight:400}
+/* the code in motion: real petals, cut from the artwork, fly from the pack to where they sit in the final frame */
+.aq-live{position:relative}
+figure.aq-live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+figure.aq-live img.aq-petal{inset:auto;left:var(--x);top:var(--y);width:var(--w);height:var(--h);object-fit:fill;opacity:0;will-change:transform,opacity;pointer-events:none}
+figure.aq-live img.aq-live-end{opacity:0}
+html:not(.js) figure.aq-live img.aq-live-end{opacity:1}
+@media (prefers-reduced-motion: reduce){figure.aq-live img.aq-live-end{opacity:1}}
+/* storyboard strip + drawn / shot pairs */
+.aq-board.is-strip{grid-template-columns:repeat(8,1fr);gap:calc(var(--m)*.3);margin-bottom:9vh}
+.aq-ds{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--m)*.5);padding:0 var(--m);margin-bottom:calc(var(--m)*.5)}
+.aq-ds:last-child{margin-bottom:4vh}
+.aq-ds>figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#fff}
+.aq-ds>figure img{width:100%;height:100%;object-fit:cover;display:block}
+/* sketch to key visual: one frame, a line you can drag */
+.aq-wipe{position:relative;width:min(calc(100% - 2*var(--m)),calc(84vh*1216/900));margin:0 auto 13vh;aspect-ratio:1216/900;overflow:hidden;background:#fff;touch-action:pan-y}
+.aq-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.aq-wipe-top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.aq-wipe-bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ay);pointer-events:none}
+.aq-wipe-bar::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--ay) no-repeat 50%/20px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpath d='M6 0L0 5l6 5zM14 0l6 5-6 5z' fill='%230c1f17'/%3E%3C/svg%3E");box-shadow:0 6px 22px rgba(0,0,0,.22)}
+.aq-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.aq-wipe:focus-within .aq-wipe-bar::after{outline:2px solid #0c1f17;outline-offset:3px}
+.aq-split{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);padding:0 var(--m);align-items:end;margin-bottom:4vh}
+.aq-split p{grid-column:3/9;margin:0;font-size:clamp(34px,5.6vw,108px);line-height:.96;letter-spacing:-.045em;font-weight:600;text-transform:none}
+.aq-split figure{grid-column:9/12;margin:0;aspect-ratio:603/854;overflow:hidden}
+.aq-split img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){
+  .aq-stills,.aq-ds{grid-template-columns:1fr;padding:0;gap:calc(var(--m)*.5)}
+  .aq-roll .mono,.aq-roll p{grid-column:1/13}
+  .aq-roll p{font-size:7vw}
+  .aq-board.is-strip{grid-template-columns:repeat(4,1fr)}
+  .aq-wipe{width:100%}
+  .aq-split{align-items:start}
+  .aq-split p{grid-column:1/13;font-size:11vw}
+  .aq-split figure{grid-column:4/13}
+}
+.aq-manifesto p.is-shout{grid-column:3/13;font-size:clamp(44px,9.2vw,176px);line-height:.92;letter-spacing:-.05em;margin-bottom:.12em}
+@media (max-width:760px){.aq-manifesto p.is-shout{grid-column:1/13;font-size:15vw}}
+.aq-roll p i{padding:0 0 0 .1em}
+.aq-wipe input{touch-action:pan-y}
+.aq-roll p i{color:inherit;opacity:.28;padding:0 .14em 0 .06em}
+
+/* —— v3: one yellow. Vector petals lead; the films sit small and sharp on a wall and play in a screening room —— */
+.aq{--ay:#ffe502}
+.c-hero.aq-hero{background:var(--ay)}
+/* the header: the brand's yellow, with the films passing through it at a size where they stay sharp.
+   The reel lives in the band between the nav and the title, so it never touches the type. */
+.aq-reel{--band:calc(100vh - 18vw - 124px);--h:min(calc(var(--band) - 32px),27vw);position:absolute;left:0;right:0;top:calc(100px + (var(--band) - var(--h))/2);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+@supports (height:100svh){.aq-reel{--band:calc(100svh - 18vw - 124px)}}
+.aq-reel-row{overflow:hidden}
+.aq-reel-row.is-b{display:none}
+.aq-reel-track{display:flex;width:max-content;animation:aq-reel 110s linear infinite;will-change:transform}
+.aq-reel-row.is-b .aq-reel-track{animation-direction:reverse}
+.aq-reel-track img{display:block;flex:none;height:var(--h);width:calc(var(--h)*16/9);margin-right:6px;object-fit:cover;background:#e9d100}
+@keyframes aq-reel{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:760px){
+  .aq-reel{--h:44vw;top:calc(50vh + 37px - 58.25vw)}
+  .aq-reel-row.is-b{display:block}
+  .aq-reel-track{animation-duration:80s}
+}
+@supports (height:100svh){@media (max-width:760px){.aq-reel{top:calc(50svh + 37px - 58.25vw)}}}
+@media (prefers-reduced-motion:reduce){.aq-reel-track{animation:none}}
+
+/* the wall: thirty films, six across; the rest dim while one is under the cursor */
+.aq-air .aq-wall{grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:13vh}
+.aq-air .aq-wall .aq-spot{background:#07130e}
+.aq-air .aq-wall .aq-pl{left:10px;bottom:9px;gap:.7em;font-size:10px}
+.aq-air .aq-wall .aq-pl::before{width:26px;height:26px;background-size:8px 10px}
+@media (hover:hover){
+  .aq-air .aq-wall .aq-spot{transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
+  .aq-air .aq-wall:hover .aq-spot{opacity:.38}
+  .aq-air .aq-wall .aq-spot:hover,.aq-air .aq-wall .aq-spot:focus-within{opacity:1}
+}
+.aq-air .aq-roll{margin-bottom:2vh}
+@media (max-width:760px){
+  .aq-air .aq-wall{grid-template-columns:repeat(3,1fr);gap:3px;padding:0 var(--m);margin-bottom:9vh}
+  .aq-air .aq-wall .aq-pl{display:none}
+}
+
+/* one film at a time, as large as the screen allows */
+.aq-modal{position:fixed;inset:0;z-index:90;background:rgba(5,14,10,.96);color:#f6f4ec;display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.aq-modal.is-on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.aq-modal-top{display:flex;justify-content:space-between;align-items:center;gap:var(--m);padding:calc(var(--m)*.72) var(--m)}
+.aq-modal-top button{all:unset;cursor:pointer;padding:.7em 0}
+.aq-modal-top button:focus-visible{outline:2px solid var(--ay);outline-offset:5px}
+.aq-stage{align-self:center;justify-self:center;width:min(calc(100vw - 2*var(--m)),calc((100vh - 24vh)*16/9));aspect-ratio:16/9;background:#000;margin-bottom:10vh}
+.aq-stage iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:760px){.aq-stage{width:100vw;margin-bottom:14vh}}
+
+/* the code as six cards: two that show it, four that set the rule */
+.aq-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--m)*.5);padding:0 var(--m);margin-bottom:11vh}
+.aq-cards figure{margin:0;aspect-ratio:531/780;overflow:hidden;border-radius:5.6%/3.8%}
+.aq-cards img{width:100%;height:100%;object-fit:cover;display:block}
+.aq-ch figure.aq-live{width:min(calc(100% - 2*var(--m)),1280px);margin-left:auto;margin-right:auto}
+.aq-kv3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--m)*.5);padding:0 var(--m);margin-bottom:4vh}
+.aq-kv3 figure{margin:0;aspect-ratio:1300/808;overflow:hidden}
+.aq-kv3 img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){
+  .aq-cards{grid-template-columns:repeat(2,1fr)}
+  .aq-ch figure.aq-live{width:100%}
+  .aq-kv3{grid-template-columns:1fr;padding:0;gap:calc(var(--m)*.5)}
+}
+
+/* one film on its own keeps to the size its source can hold */
+.aq-ch .aq-screen{width:min(calc(100% - 2*var(--m)),1120px);margin:0 auto 4vh}
+@media (max-width:760px){.aq-ch .aq-screen{width:100%}}
+
+/* the close: the awards, set in the display face on the yellow */
+.aq-end .c-src{opacity:.8}
+.aq-aw{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);margin-top:9vh}
+.aq-aw .mono{grid-column:1/4;opacity:.58;padding-top:.5em}
+.aq-aw p{grid-column:4/13;margin:0;font-size:clamp(20px,2.5vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:600;text-transform:none}
+@media (max-width:760px){.aq-aw{display:block;margin-top:6vh}.aq-aw .mono{display:block;margin-bottom:14px}.aq-aw p{font-size:6.4vw}}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .aq-ch{padding:6.5vh 0 4.5vh}
+  .aq-head{margin-bottom:3vh}
+  .aq-full{margin:0 0 4vh}
+  .aq-wall{margin-bottom:5.5vh}
+  .aq-board{margin-bottom:5.5vh}
+  .aq-pair{margin-bottom:5.5vh}
+  .aq-trio{margin-bottom:5.5vh}
+  .aq-quad{margin-bottom:5.5vh}
+  .aq-manifesto{margin-bottom:5.5vh}
+  .aq-kv4{margin-bottom:6vh}
+  .aq-row{margin-bottom:5.5vh}
+  .aq-stills{margin-bottom:6.5vh}
+  .aq-board.is-strip{margin-bottom:4.5vh}
+  .aq-wipe{margin:0 auto 6.5vh}
+  .aq-air .aq-wall{margin-bottom:4.5vh}
+  .aq-stage{margin-bottom:7vh}
+  .aq-cards{margin-bottom:5.5vh}
+  .aq-aw{margin-top:3vh}
+}
+/* the closing band: the awards, then where to see it */
+.aq-end .aq-aw:first-child{margin-top:0}
+.aq-end .c-ch.is-end{margin:7vh 0 0}
+.aq-manifesto p.c-gloss{grid-column:3/12;margin:1.2em 0 0;font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.04em;font-weight:400;text-transform:uppercase;opacity:.7}
+@media (max-width:760px){.aq-manifesto p.c-gloss{grid-column:1/13;font-size:11px}}

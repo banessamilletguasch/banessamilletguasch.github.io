@@ -1,0 +1,330 @@
+/* Munich — case layer.
+   One device: an X-shaped window. It opens the page and every campaign after it.
+   Each chapter takes its colours from its own campaign (--cb / --cf). */
+html.mu-doc{background:#050505}
+.mu{background:var(--bg)}
+
+/* ───────── the X (hero + chapter gates) ───────── */
+.x-sec{position:relative;height:170vh;background:var(--from,#050505);color:#fff}
+.x-hero{height:155vh;--from:#fafaf8}
+.x-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--from,#050505)}
+.x-media{position:absolute;inset:0;will-change:clip-path}
+.x-media>img,.x-media>video,.x-media>div{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.x-pin .c-title,.x-pin .c-hero-top,.x-pin .c-sub,.x-pin .c-scroll{mix-blend-mode:difference}
+.x-label{position:absolute;z-index:2;left:var(--m);bottom:calc(var(--m)*.8);right:var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);align-items:end;color:#fff}
+.x-label.is-ink{color:#060606}
+.x-gate .x-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 42%);pointer-events:none}
+.x-gate .x-media.no-shade::after{display:none}
+.x-label .mono:first-child{grid-column:1/3;padding-bottom:1.1em}
+.x-label h2{grid-column:3/11;font-size:clamp(54px,13vw,250px);margin-left:-.05em}
+.x-label p{grid-column:11/13;text-align:right;padding-bottom:1.1em}
+.mu-green{background:#3f9f7d}
+
+/* ───────── chapters ───────── */
+.mu-ch{background:var(--cb);color:var(--cf);padding:13vh 0 9vh}
+.mu-ch .c-ch>.mono,.mu-ch .c-cap,.mu-ch .c-split .c-split-t .mono{color:inherit;opacity:.58}
+.mu-ch .c-full,.mu-ch .c-duo figure,.mu-ch .c-split .c-split-m{background:rgba(0,0,0,.25)}
+.mu-ch em[lang]{font-style:italic;font-weight:500}
+.mu-head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);padding:0 var(--m);align-items:end;margin-bottom:11vh}
+.mu-head .mono:first-child{grid-column:1/3;padding-bottom:1.1em;opacity:.58}
+.mu-head h2{grid-column:3/11;font-size:clamp(54px,13vw,250px);margin-left:-.05em}
+.mu-head p{grid-column:11/13;text-align:right;padding-bottom:1.1em;opacity:.58}
+.mu-cap{padding-bottom:11vh}
+.mu-film{height:auto;aspect-ratio:16/9;margin-bottom:11vh}
+.mu-film video{object-fit:contain;background:#000}
+.mu-versus .c-gal{margin-bottom:11vh}
+.mu-versus .c-gal-track{height:66vh}
+.mu-end{padding:7vh 0}
+.mu-end .c-ch{margin-bottom:0}
+
+/* Avant: the real screen formats, to scale with each other */
+.mu-screens{--u:min(.0365vh,.0218vw);display:flex;gap:calc(var(--m)*1.4);align-items:flex-end;justify-content:center;padding:0 var(--m);margin:0 0 13vh}
+.mu-screens figure{flex:none;width:calc(var(--w)*var(--u));min-width:0}
+.mu-screens video{display:block;width:100%;aspect-ratio:var(--w)/var(--h);object-fit:cover;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 70px rgba(40,120,255,.28)}
+.mu-screens figcaption{padding-top:12px;opacity:.6;white-space:nowrap}
+.mu-avant .c-full{margin-bottom:11vh}
+.mu-phones .ph:nth-child(2){margin-top:14vh}
+.mu-banner{margin:0;overflow:hidden}
+.mu-versus .c-gal{margin-bottom:0}
+.mu-banner img{width:100%;display:block}
+
+/* Madrid */
+.mu-poster{margin:0;max-width:440px;overflow:hidden}
+.mu-poster img{width:100%;display:block}
+.mu-stack{display:grid;gap:var(--m);padding:0 var(--m);margin:0 0 11vh}
+.mu-stack figure{margin:0;overflow:hidden}
+.mu-stack figure:nth-child(1){width:min(100%,1180px)}
+.mu-stack figure:nth-child(2){width:min(100%,1180px);justify-self:end}
+.mu-stack img{width:100%;display:block}
+.mu-madrid .c-full{margin-bottom:0;background:#e9ece9}
+
+/* Moonix */
+.mu-moonix .c-split{margin-bottom:0}
+.mu-moonix .c-split .c-split-m{grid-column:2/6;background:#fff}
+.mu-moonix .c-split .c-split-m video{width:100%;height:100%;object-fit:cover}
+.mu-happy{margin:0;width:min(92%,560px)}
+.mu-happy img{width:100%;display:block}
+
+@media (max-width:760px){
+  .x-hero{height:145vh}
+  .x-label{display:block}.x-label h2{font-size:19vw;margin:.1em 0}.x-label p{text-align:left;padding:0}.x-label .mono:first-child{padding:0}
+  .mu-head{display:block}.mu-head h2{font-size:19vw;margin:.12em 0}.mu-head p{text-align:left;padding:0}
+  .mu-screens{gap:var(--m)}
+  .mu-screens figcaption{font-size:8px;white-space:normal}
+  .mu-versus .c-gal-track{height:38vh}
+  .mu-poster{max-width:none}
+  .mu-moonix .c-split .c-split-m{width:72%;margin:0 auto 6vh}
+  .mu-phones .ph:nth-child(2){margin-top:0}
+}
+
+/* Moonix rollout */
+.mu-moonix{padding-bottom:13vh}
+.mx-cast{display:flex;align-items:flex-end;gap:calc(var(--m)*2.4);padding:0 var(--m);margin:15vh auto 15vh;width:min(100%,1400px)}
+.mx-cast figure{margin:0;flex:var(--a) 1 0px;min-width:0;mix-blend-mode:multiply}
+.mx-cast img{width:100%;height:auto;display:block}
+.mx-tease{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m);margin:0 0 13vh}
+.mx-tease figure{margin:0;aspect-ratio:1;overflow:hidden;background:#0b0f2e}
+.mx-tease img,.mx-tease video{width:100%;height:100%;object-fit:cover;display:block}
+.mx-screens{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m);margin:0 auto 13vh;width:min(100%,calc(135vh + var(--m)*4))}
+.mx-screens figure{margin:0}
+.mx-screens video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#0b0f2e}
+.mx-shop{margin:0 0 var(--m);overflow:hidden}
+.mx-shop img{width:100%;height:auto;display:block}
+.mx-web{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);padding:0 var(--m);align-items:end;margin:0 0 13vh}
+.mx-web figure{margin:0;overflow:hidden}
+.mx-web figure:first-child{grid-column:1/10}
+.mx-web figure:last-child{grid-column:10/13}
+.mx-web img{width:100%;height:auto;display:block}
+.mx-posts{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--m);padding:0 var(--m)}
+.mx-posts figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:#0b0f2e}
+.mx-posts img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){
+  .mx-cast{gap:var(--m);margin:9vh auto}
+  .mx-tease,.mx-posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:9vh}
+  .mx-tease::-webkit-scrollbar,.mx-posts::-webkit-scrollbar{display:none}
+  .mx-tease figure,.mx-posts figure{flex:0 0 72vw;scroll-snap-align:center}
+  .mx-posts{margin-bottom:0}
+  .mx-screens{gap:8px;margin-bottom:9vh}
+  .mx-web{display:block;margin-bottom:9vh}
+  .mx-web figure:last-child{width:46%;margin-top:var(--m)}
+}
+
+/* chapter openers stay in the flow: no pinning, the image simply sits at the top of its chapter */
+.x-gate{height:auto}
+.x-gate .x-pin{position:relative;height:auto;aspect-ratio:var(--gar,2/1)}
+.x-gate .x-media{clip-path:none!important}
+/* Avant: the X shot out from under the shoe as a laser, then the city lights up */
+.mu-x{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:0}
+.mu-x path{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.mu-x-glow path{stroke:#2fb8ff;stroke-width:58}
+.mu-x-core path{stroke:#eafcff;stroke-width:10}
+.mu-shot{margin:0 var(--m) var(--m);overflow:hidden;background:#000}
+.mu-shot img{display:block;width:100%;height:auto}
+.mu-three{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);padding:0 var(--m)}
+.mu-three figure{margin:0;overflow:hidden}
+.mu-three img{display:block;width:100%;height:auto}
+.mu-versus .mu-film{margin-bottom:var(--m)}
+.mx-web figure:only-child{grid-column:1/13}
+.mx-web{margin-bottom:0}
+.mu-moonix .mx-cast{margin:11vh auto}
+@media (max-width:760px){
+  .mu-three{grid-template-columns:1fr;gap:8px}
+}
+.mx-web figure:only-child{width:100%;margin-top:0}
+.mu-versus .mu-shot{margin-bottom:0}
+.mu-avant>.c-full:last-child{margin-bottom:0}
+
+/* Moonix toy: the characters loose on the Moon (canvas) */
+.mx-toy{margin:9vh var(--m) var(--m);aspect-ratio:16/9;max-height:92vh;overflow:hidden;background:#0a0b40}
+.mx-toy canvas{display:block;width:100%;height:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none}
+@media (max-width:760px){
+  .mx-toy{aspect-ratio:1/1;max-height:none;margin-top:6vh}
+}
+
+/* the Mini Track layout, alive: a canvas over the image moves only the characters */
+.mx-live>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.mx-live>canvas.on{opacity:1}
+
+/* the invitation on the Moonix toy: a comic bubble that leaves at the first tap */
+.mx-toy{position:relative}
+.mx-poke{position:absolute;left:50%;top:19%;z-index:2;margin:0;display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .8em;border:3px solid #060606;border-radius:999px;background:#fff;color:#060606;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,22px);line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:.22em .26em 0 #060606;pointer-events:none;opacity:0;transform:translate(-50%,0) rotate(-3deg) scale(.2);transform-origin:50% 130%}
+.mx-poke::after{content:"";position:absolute;left:50%;bottom:-.62em;width:1em;height:1em;margin-left:-.5em;background:#fff;border:solid #060606;border-width:0 3px 3px 0;transform:rotate(45deg) skew(8deg,8deg);box-shadow:.2em .2em 0 #060606}
+.mx-poke svg{width:1.7em;height:1.7em;flex:none;overflow:visible}
+.mx-poke-h{fill:#ffdc3c;stroke:#060606;stroke-width:1.7;stroke-linejoin:round}
+.mx-poke-r{fill:none;stroke:#ec3aa5;stroke-width:1.9;stroke-linecap:round}
+.mx-toy.ready .mx-poke{opacity:1;transform:translate(-50%,0) rotate(-3deg) scale(1);transition:transform .7s cubic-bezier(.34,1.7,.5,1),opacity .2s;animation:mxPoke 3.2s ease-in-out .8s infinite}
+.mx-toy.ready .mx-poke-h{animation:mxPokeH 1.6s cubic-bezier(.5,0,.3,1) 1s infinite;transform-origin:50% 100%;transform-box:fill-box}
+.mx-toy.ready .mx-poke-r{animation:mxPokeR 1.6s ease-out 1s infinite}
+.mx-toy.poked .mx-poke{opacity:0;transform:translate(-50%,-40%) rotate(9deg) scale(.1);transition:transform .45s cubic-bezier(.6,-.5,.7,.3),opacity .3s .15s;animation:none}
+@keyframes mxPoke{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7%;rotate:2.2deg}}
+@keyframes mxPokeH{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-9%) rotate(-6deg)}34%{transform:translateY(7%) scaleY(.94)}}
+@keyframes mxPokeR{0%,30%{opacity:0;stroke-dasharray:0 6}40%{opacity:1;stroke-dasharray:6 6}70%,100%{opacity:0;stroke-dasharray:6 6}}
+@media (prefers-reduced-motion:reduce){.mx-toy.ready .mx-poke,.mx-toy.ready .mx-poke-h,.mx-toy.ready .mx-poke-r{animation:none}.mx-poke-r{opacity:1}}
+@media (max-width:760px){.mx-poke{top:9%;font-size:15px;border-width:2.5px}}
+
+/* Versus: outtakes from the stop-motion shoot */
+.mu-takes{padding:0 var(--m);margin:11vh 0 13vh}
+.mu-takes-head{display:flex;justify-content:space-between;opacity:.7;margin-bottom:2.2vh}
+.mu-takes-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+.mu-takes figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#111}
+.mu-takes figure.is-big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.mu-takes img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .mu-takes{margin:8vh 0 9vh}
+  .mu-takes-g{grid-template-columns:repeat(2,1fr);gap:8px}
+  .mu-takes figure.is-big{grid-row:auto;aspect-ratio:4/3}
+}
+
+/* Versus: mobile cut, subtitles and the script */
+.mu-film video::cue{background:transparent;color:#fff;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:21px;font-weight:500;text-shadow:0 0 6px rgba(0,0,0,.9)}
+.mu-script{padding:0 var(--m);margin:11vh 0 12vh}
+.mu-script-head{display:flex;justify-content:space-between;opacity:.7;margin-bottom:2.2vh}
+.mu-script-g{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--m)}
+.mu-script ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.mu-script li{display:grid;grid-template-columns:5.4em 1fr;align-items:baseline;padding:.55em 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:clamp(19px,1.75vw,28px);line-height:1.15;letter-spacing:-.012em;transition:opacity .35s}
+.mu-script li .mono{opacity:.5}
+.mu-script.is-live li{opacity:.3}
+.mu-script.is-live li.is-on{opacity:1}
+@media (max-width:760px){
+  .mu-film{aspect-ratio:9/16;width:min(100%,calc(86svh * 9 / 16));margin-left:auto;margin-right:auto}
+  .mu-film video::cue{font-size:15px}
+  .mu-script{margin:8vh 0 9vh}
+  .mu-script-g{grid-template-columns:1fr}
+  .mu-script ol+ol{border-top:0}
+  .mu-script li{grid-template-columns:6.6em 1fr}
+}
+
+/* Moonix: the story sits in a flat phone, not a 3D render */
+@media (max-width:760px){.mu-screens figcaption{white-space:nowrap}}
+/* Versus film: a big play button over the poster, the native controls only once it plays */
+.mu-film{position:relative}
+.mu-play{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;border:0;padding:0;margin:0;cursor:pointer;color:#fff;background:radial-gradient(closest-side,rgba(0,0,0,.34),rgba(0,0,0,0));-webkit-tap-highlight-color:transparent}
+.mu-film.has-play .mu-play{display:flex}
+.mu-play-b{display:grid;place-items:center;width:clamp(88px,9vw,138px);aspect-ratio:1;border-radius:50%;background:#fff;color:#060606;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.16);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s}
+.mu-play-b svg{width:38%;height:38%;margin-left:7%;fill:currentColor}
+.mu-play-t{font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:.62em 1.05em;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mu-play:hover .mu-play-b,.mu-play:focus-visible .mu-play-b{transform:scale(1.07);box-shadow:0 22px 60px rgba(0,0,0,.5),0 0 0 16px rgba(255,255,255,.2)}
+.mu-play:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.mu-film.is-playing .mu-play{display:none}
+@media (prefers-reduced-motion:no-preference){.mu-film:not(.is-playing) .mu-play-b{animation:muPulse 2.6s ease-in-out infinite}}
+@keyframes muPulse{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.16)}50%{box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 22px rgba(255,255,255,.06)}}
+@media (max-width:760px){.mu-play{gap:14px}.mu-play-t{font-size:11px}}
+/* A floating phone with an Instagram post in it. The phone is a 3D render with a hole for the screen;
+   the screen is live HTML laid into that hole with a perspective matrix, so text stays sharp and video plays. */
+.ig{position:relative;margin:0;aspect-ratio:530/977;width:min(100%,400px)}
+.ig-float{position:absolute;inset:0}
+.ig-stage{position:absolute;left:0;top:0;width:530px;height:977px;transform-origin:0 0;transform:scale(var(--s,.7))}
+.ig-screen{position:absolute;left:0;top:0;width:398px;height:843px;padding:4px;box-sizing:border-box;transform-origin:0 0;background:#000;border-radius:61px;overflow:hidden;backface-visibility:hidden}
+.ig-body,.ig-glare{position:absolute;left:0;top:0;width:530px;height:977px;max-width:none;pointer-events:none}
+.ig-body{filter:drop-shadow(0 44px 46px rgba(14,24,44,.26)) drop-shadow(0 10px 14px rgba(14,24,44,.18))}
+.ig-glare{opacity:.6}
+.ig-ui{position:relative;width:390px;height:835px;border-radius:57px;overflow:hidden;background:#fff;color:#0b0b0c;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.35;letter-spacing:-.01em;display:flex;flex-direction:column}
+.ig-ui svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ig-ui svg.f,.ig-ui svg .f{fill:currentColor;stroke:none}
+.ig-status{height:56px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 9px 40px}
+.ig-status b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ig-ui svg.ig-st{width:70px;height:14px;margin-bottom:3px}
+.ig-nav{height:46px;flex:none;display:flex;align-items:center;padding:0 12px;position:relative}
+.ig-nav p{position:absolute;left:0;right:0;margin:0;text-align:center;display:grid;line-height:1.15}
+.ig-nav small{font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.55}
+.ig-nav b{font-size:16px;font-weight:700}
+.ig-head{height:54px;flex:none;display:flex;align-items:center;gap:9px;padding:0 14px 0 17px}
+.ig-head img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #d6249f}
+.ig-head b{font-weight:600;margin-left:3px}
+.ig-ui svg.ig-v{width:14px;height:14px;fill:#3897f0;stroke:none;margin-left:-5px}
+.ig-ui svg.ig-v .c{fill:none;stroke:#fff;stroke-width:2.6}
+.ig-head svg.f{margin-left:auto;width:20px;height:20px}
+.ig-media{flex:none;width:100%;background:#0a0a0c;overflow:hidden}
+.ig-media img,.ig-media video{width:100%;height:100%;object-fit:cover;display:block}
+.ig-act{height:48px;flex:none;display:flex;align-items:center;gap:16px;padding:0 13px}
+.ig-act svg:last-child{margin-left:auto}
+.ig-cap{margin:0;padding:0 14px;font-size:14px}
+.ig-cap b{font-weight:600}
+.ig-tabs{margin-top:auto;height:50px;flex:none;display:flex;align-items:center;justify-content:space-around;padding:0 8px;border-top:1px solid rgba(0,0,0,.09)}
+.ig-tabs img{width:26px;height:26px;border-radius:50%}
+.ig-home{flex:none;height:26px;position:relative}
+.ig-home::after{content:"";position:absolute;left:50%;top:9px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:currentColor}
+.ig-dark .ig-ui{background:#000;color:#f5f5f5}
+.ig-dark .ig-tabs{border-top-color:rgba(255,255,255,.14)}
+.ig-dark .ig-head img{box-shadow:0 0 0 1.5px #000,0 0 0 3px #d6249f}
+.ig-dark .ig-glare{opacity:.12}
+.ig-dark .ig-body{filter:drop-shadow(0 0 70px rgba(60,130,255,.32)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:no-preference){
+  .ig-float{animation:igFloat 7s ease-in-out infinite}
+  .ig-dark .ig-float{animation-delay:-2.4s}
+}
+@keyframes igFloat{0%,100%{transform:translate3d(0,1.1%,0) rotate(-.35deg)}50%{transform:translate3d(0,-1.1%,0) rotate(.35deg)}}
+.mu-ig{display:flex;justify-content:center;padding:0 var(--m);margin:2vh 0 15vh}
+.mu-ig .ig{width:min(78vw,430px)}
+.mu-happy.ig{width:min(86%,400px)}
+/* Who's who: the five posts live under the toy. Tap one on the Moon, or pick a name. */
+.mx-toy{margin-bottom:0}
+.mx-who{--k:#5bb8e0;margin:0 var(--m) var(--m);padding:calc(var(--m)*2.2) calc(var(--m)*2) calc(var(--m)*2.6);background:#0a0b40;color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);align-items:center}
+.mx-who[data-k=xaglex]{--k:#8f93e6}.mx-who[data-k=xanelex]{--k:#9ccb4a}.mx-who[data-k=xublax]{--k:#f04faf}.mx-who[data-k=xurux]{--k:#f39038}
+.mx-who-t{grid-column:2/7}
+.mx-who-t .mono{margin:0 0 3.2vh;opacity:.6}
+.mx-who ul{list-style:none;margin:0;padding:0}
+.mx-who button{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:#fff;opacity:.28;font:inherit;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:clamp(36px,5.6vw,92px);line-height:1.02;letter-spacing:-.03em;text-align:left;transition:opacity .3s,color .3s,transform .45s cubic-bezier(.34,1.56,.64,1);transform-origin:0 50%}
+.mx-who button:hover,.mx-who button:focus-visible{opacity:.7}
+.mx-who button:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.mx-who button.is-on{opacity:1;color:var(--k);transform:translateX(.18em)}
+.mx-who-p{grid-column:8/12;position:relative;aspect-ratio:4/5;max-height:76vh;justify-self:center;width:100%;max-width:440px}
+.mx-who-p figure{position:absolute;inset:0;margin:0;display:none;overflow:hidden;border-radius:6px;background:#0b0f2e;box-shadow:0 30px 70px rgba(0,0,10,.5),0 0 0 1px rgba(255,255,255,.08)}
+.mx-who-p figure.is-on{display:block}
+.mx-who-p img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:no-preference){.mx-who-p figure.is-on{animation:mxWho .55s cubic-bezier(.34,1.56,.64,1)}}
+@keyframes mxWho{0%{transform:translateY(7%) rotate(-3deg) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+@media (max-width:760px){
+  .mu-ig{margin-bottom:11vh}
+  .mu-happy.ig{width:min(82%,340px);margin-left:auto;margin-right:auto}
+  .mx-who{display:block;padding:calc(var(--m)*1.6) var(--m) calc(var(--m)*1.8)}
+  .mx-who-t .mono{margin-bottom:14px}
+  .mx-who ul{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:22px}
+  .mx-who button{font-size:27px}
+  .mx-who button.is-on{transform:none}
+  .mx-who-p{max-width:none;max-height:none}
+}
+/* Mini Track: the line about the five belongs to the toy below it, not to the film above */
+.mu-moonix .c-split+.c-ch{margin-top:15vh;margin-bottom:6vh}
+.mu-moonix .c-ch+.mx-toy{margin-top:0}
+@media (max-width:760px){.mu-moonix .c-split+.c-ch{margin-top:10vh;margin-bottom:5vh}}
+
+/* mobile rhythm: on a phone the vertical spacing between blocks is halved, so a case reads as one story, not islands */
+@media (max-width:760px){
+  .mu-ch{padding:6.5vh 0 4.5vh}
+  .mu-head{margin-bottom:5.5vh}
+  .mu-cap{padding-bottom:5.5vh}
+  .mu-film{margin-bottom:5.5vh}
+  .mu-end{padding:5vh 0}
+  .mu-screens{margin:0 0 6.5vh}
+  .mu-avant .c-full{margin-bottom:5.5vh}
+  .mu-stack{margin:0 0 5.5vh}
+  .mu-moonix .c-split .c-split-m{margin:0 auto 3vh}
+  .mu-moonix{padding-bottom:6.5vh}
+  .mx-cast{margin:4.5vh auto}
+  .mx-tease{margin:0 0 6.5vh}
+  .mx-screens{margin:0 auto 6.5vh}
+  .mx-web{margin:0 0 6.5vh}
+  .mx-tease,.mx-posts{margin-bottom:4.5vh}
+  .mx-screens{margin-bottom:4.5vh}
+  .mu-moonix .mx-cast{margin:5.5vh auto}
+  .mx-toy{margin:4.5vh var(--m) var(--m)}
+  .mx-toy{margin-top:3vh}
+  .mu-takes{margin:4vh 0 4.5vh}
+  .mu-script{margin:4vh 0 4.5vh}
+  .mu-ig{margin:2vh 0 7.5vh}
+  .mu-ig{margin-bottom:5.5vh}
+  .mu-moonix .c-split+.c-ch{margin-top:5vh}
+  .mu-moonix .c-split+.c-ch{margin-bottom:3vh}
+}
+
+.mu-shot.mu-shot-gap{margin-bottom:11vh}
+@media (max-width:980px){.mu-shot.mu-shot-gap{margin-bottom:8vh}}
+@media (max-width:600px){.mu-shot.mu-shot-gap{margin-bottom:5.5vh}}
+
+/* phones: the four captions do not fit under the screens, so they go in one line below */
+.mu-screens-all{display:none}
+@media (max-width:980px){.mu-screens figcaption{display:none}.mu-screens{margin-bottom:0}.mu-screens-all{display:block;margin:0 var(--m) 6.5vh;padding-top:14px;opacity:.6;text-align:center;line-height:1.7}}
+
+/* phones: each Versus key visual fits the screen width instead of running off it */
+@media (max-width:760px){.mu-versus .c-gal-track{height:calc((100vw - var(--m)*2)*1856/2600)}}
