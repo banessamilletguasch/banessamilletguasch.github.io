@@ -5,9 +5,9 @@
 
 /* ───────── intro ───────── */
 .intro{padding:calc(var(--m)*.72 + 9vh) var(--m) 4.5vh}
-.intro-h{font-weight:600;font-size:clamp(44px,10.6vw,196px);line-height:.9;letter-spacing:-.058em;margin-left:-.045em}
+.intro-h{font-weight:600;font-size:clamp(44px,10.6vw,196px);line-height:.8;letter-spacing:-.058em;margin-left:-.045em}
 .intro-h .line{padding-bottom:.14em;margin-bottom:-.14em}
-.intro-row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);margin-top:4.5vh;align-items:start}
+.intro-row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--m);margin-top:8vh;align-items:start}
 .intro-l{grid-column:1/6}
 .intro-p{font-size:clamp(17px,1.5vw,24px);line-height:1.22;letter-spacing:-.02em;font-weight:500;max-width:37ch}
 .facts{grid-column:8/13;display:grid;grid-template-columns:repeat(2,1fr);gap:22px var(--m);margin:0}
@@ -167,7 +167,7 @@
   /* phone: the reel sits in the first screen, right under the line; who I am comes after it */
   .top{display:flex;flex-direction:column}
   .intro{display:contents}
-  .intro-h{order:1;font-size:13.2vw;line-height:.92;padding:calc(var(--m)*.72 + 9vh) var(--m) 0}
+  .intro-h{order:1;font-size:13.2vw;line-height:.86;padding:calc(var(--m)*.72 + 9vh) var(--m) 0}
   .reel{order:2;padding:0;margin-top:26px}
   .intro-row{order:3;margin:0;padding:30px var(--m) 4.5vh}
   .reel-bar{padding:10px var(--m) 0}
